@@ -21,3 +21,10 @@ checkpoints/
 *.safetensors
 labels.csv
 summary.csv
+review.csv
+adjudicated.csv
+development.csv
+fit.json
+run.json
+key.json
+selection.json

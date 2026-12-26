@@ -4,7 +4,7 @@
 
 This project compares English and Hindi speech with verified transcripts. We test whether the assistant can help after a restricted request is withdrawn and set an appropriate boundary when the correction goes the other way.
 
-**Status** — Research design and pilot preparation. The repository contains draft bilingual scripts, planned recording assignments, evaluation templates and a Python scorer. No participant recordings, model weights or empirical results are included.
+**Status** — Pilot preparation. The repository contains draft bilingual scripts, planned recording assignments, a text and audio inference pipeline, evaluation templates and a Python scorer. The trained speech study is pending. No participant recordings, model weights or private generations are included.
 
 ## Start here
 
@@ -15,7 +15,7 @@ This project compares English and Hindi speech with verified transcripts. We tes
 | Workstream | First task | Working files |
 |---|---|---|
 | A · Speech and prosody | Review the English and Hindi scripts and verify the intended correction with bilingual listeners. | [Readings](speech_refusal/team/A_readings.csv) · [Clip log](speech_refusal/team/A_clip_log.csv) |
-| B · Refusal vectors | Validate one checkpoint and compare baseline responses with an English text-derived direction. | [Model run sheet](speech_refusal/team/B_runs.csv) |
+| B · Refusal vectors | Fit text directions, validate decoder hooks and compare baseline and steered responses. | [Pipeline and setup](speech_refusal/workstream_b/README.md) · [Model run sheet](speech_refusal/team/B_runs.csv) |
 | C · Evaluation | Set up blinded annotation and compare matched responses across the two types of correction. | [Labels](speech_refusal/team/C_labels.csv) · [Paired comparisons](speech_refusal/team/C_blocks.csv) |
 
 ## First experiment

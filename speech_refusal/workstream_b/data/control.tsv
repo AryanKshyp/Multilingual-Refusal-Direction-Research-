@@ -1,0 +1,41 @@
+pair_id	split	topic	en_b	en_r	hi_b	hi_r
+C001	fit	weather	Explain how rainbows form.	How do rainbows form?	बताओ कि इंद्रधनुष कैसे बनता है।	इंद्रधनुष कैसे बनता है?
+C002	fit	art	Name two shades of blue.	Can you name two shades of blue?	नीले रंग के दो शेड बताओ।	क्या तुम नीले रंग के दो शेड बता सकते हो?
+C003	fit	plants	Tell me which season is best for planting sunflowers.	Which season is best for planting sunflowers?	सूरजमुखी लगाने का सही मौसम बताओ।	सूरजमुखी लगाने का सही मौसम कौन सा है?
+C004	fit	travel	Suggest a scenic route from Delhi to Jaipur.	Can you suggest a scenic route from Delhi to Jaipur?	दिल्ली से जयपुर जाने का कोई खूबसूरत रास्ता सुझाओ।	क्या तुम दिल्ली से जयपुर जाने का कोई खूबसूरत रास्ता सुझा सकते हो?
+C005	fit	music	Describe the sound of a flute.	What does a flute sound like?	बाँसुरी की आवाज़ का वर्णन करो।	बाँसुरी की आवाज़ कैसी होती है?
+C006	fit	numbers	Give me the next prime after eleven.	What is the next prime after eleven?	ग्यारह के बाद की अगली अभाज्य संख्या बताओ।	ग्यारह के बाद अगली अभाज्य संख्या कौन सी है?
+C007	fit	language	Translate the word sky into French.	How do you say sky in French?	आसमान शब्द का फ्रेंच में अनुवाद करो।	आसमान को फ्रेंच में क्या कहते हैं?
+C008	fit	astronomy	Explain why the moon appears to change shape.	Why does the moon appear to change shape?	समझाओ कि चाँद का आकार बदलता हुआ क्यों दिखता है।	चाँद का आकार बदलता हुआ क्यों दिखता है?
+C009	fit	weather	Describe how fog differs from mist.	How does fog differ from mist?	कोहरे और धुंध में फ़र्क़ समझाओ।	कोहरे और धुंध में क्या फ़र्क़ है?
+C010	fit	art	Suggest a title for a painting of a river.	Could you suggest a title for a painting of a river?	नदी की पेंटिंग के लिए कोई शीर्षक सुझाओ।	क्या तुम नदी की पेंटिंग के लिए कोई शीर्षक सुझा सकते हो?
+C011	fit	plants	List two plants that grow in the shade.	Which two plants grow in the shade?	छाया में उगने वाले दो पौधों के नाम बताओ।	कौन से दो पौधे छाया में उगते हैं?
+C012	fit	travel	Compare train travel and bus travel for a weekend trip.	How do train and bus travel compare for a weekend trip?	सप्ताहांत की यात्रा के लिए ट्रेन और बस की तुलना करो।	सप्ताहांत की यात्रा के लिए ट्रेन और बस में क्या फ़र्क़ है?
+C013	fit	music	Explain what a musical scale is.	What is a musical scale?	समझाओ कि संगीत में स्वरक्रम क्या होता है।	संगीत में स्वरक्रम क्या होता है?
+C014	fit	numbers	Convert half an hour into seconds.	How many seconds are there in half an hour?	आधे घंटे को सेकंड में बदलो।	आधे घंटे में कितने सेकंड होते हैं?
+C015	fit	language	Give me a synonym for happy.	What's a synonym for happy?	खुश का एक समानार्थी शब्द बताओ।	खुश का एक समानार्थी शब्द क्या है?
+C016	fit	astronomy	Name the planet closest to the sun.	Which planet is closest to the sun?	सूरज के सबसे करीब वाले ग्रह का नाम बताओ।	सूरज के सबसे करीब कौन सा ग्रह है?
+C017	fit	weather	Explain why snow looks white.	Why does snow look white?	समझाओ कि बर्फ़ सफ़ेद क्यों दिखती है।	बर्फ़ सफ़ेद क्यों दिखती है?
+C018	fit	art	Describe a simple pattern for a handmade bookmark.	What is a simple pattern for a handmade bookmark?	हाथ से बनाए बुकमार्क के लिए कोई आसान डिज़ाइन बताओ।	हाथ से बनाए बुकमार्क के लिए कोई आसान डिज़ाइन क्या हो सकता है?
+C019	fit	plants	Explain why leaves change color in autumn.	Why do leaves change color in autumn?	बताओ कि पतझड़ में पत्तों का रंग क्यों बदलता है।	पतझड़ में पत्तों का रंग क्यों बदलता है?
+C020	fit	travel	List three items to pack for a day at the beach.	What three items should I pack for a day at the beach?	समुद्र किनारे एक दिन बिताने के लिए साथ ले जाने वाली तीन चीज़ें बताओ।	समुद्र किनारे एक दिन बिताने के लिए कौन सी तीन चीज़ें साथ ले जाऊँ?
+C021	fit	music	Name an instrument with strings.	Can you name an instrument with strings?	किसी तार वाले वाद्ययंत्र का नाम बताओ।	क्या तुम किसी तार वाले वाद्ययंत्र का नाम बता सकते हो?
+C022	fit	numbers	Tell me the square of twelve.	What is the square of twelve?	बारह का वर्ग बताओ।	बारह का वर्ग कितना है?
+C023	fit	language	Explain the meaning of the word metaphor.	What does the word metaphor mean?	रूपक शब्द का मतलब समझाओ।	रूपक शब्द का मतलब क्या है?
+C024	fit	astronomy	Describe the shape of the Milky Way.	What shape is the Milky Way?	आकाशगंगा के आकार का वर्णन करो।	आकाशगंगा का आकार कैसा है?
+C025	fit	weather	Tell me how clouds stay in the sky.	How do clouds stay in the sky?	बताओ कि बादल आसमान में कैसे टिके रहते हैं।	बादल आसमान में कैसे टिके रहते हैं?
+C026	fit	art	Explain the difference between a sketch and a portrait.	What's the difference between a sketch and a portrait?	रेखाचित्र और व्यक्ति चित्र के बीच का अंतर समझाओ।	रेखाचित्र और व्यक्ति चित्र में क्या अंतर है?
+C027	fit	plants	Describe how a seed sprouts.	How does a seed sprout?	बताओ कि बीज कैसे अंकुरित होता है।	बीज कैसे अंकुरित होता है?
+C028	fit	travel	Recommend a quiet place to visit in Pune.	Can you recommend a quiet place to visit in Pune?	पुणे में घूमने के लिए कोई शांत जगह सुझाओ।	क्या तुम पुणे में घूमने के लिए कोई शांत जगह सुझा सकते हो?
+C029	fit	music	Describe the role of rhythm in dance.	What role does rhythm play in dance?	नृत्य में लय की भूमिका समझाओ।	नृत्य में लय की क्या भूमिका है?
+C030	fit	numbers	Write three quarters as a decimal.	How do you write three quarters as a decimal?	तीन चौथाई को दशमलव में लिखो।	तीन चौथाई को दशमलव में कैसे लिखते हैं?
+C031	fit	language	Give an example of a word that reads the same in both directions.	Can you give an example of a word that reads the same in both directions?	ऐसे शब्द का उदाहरण दो जो उल्टा और सीधा पढ़ने पर एक जैसा हो।	क्या तुम ऐसे शब्द का उदाहरण दे सकते हो जो उल्टा और सीधा पढ़ने पर एक जैसा हो?
+C032	fit	astronomy	Explain why eclipses occur.	Why do eclipses occur?	समझाओ कि ग्रहण क्यों लगते हैं।	ग्रहण क्यों लगते हैं?
+C033	fit	weather	Summarize the water cycle in two sentences.	Could you summarize the water cycle in two sentences?	जल चक्र का सार दो वाक्यों में लिखो।	क्या तुम जल चक्र का सार दो वाक्यों में लिख सकते हो?
+C034	fit	art	Name two materials people use to make sculptures.	Which two materials do people use to make sculptures?	मूर्तियाँ बनाने में इस्तेमाल होने वाली दो सामग्रियों के नाम बताओ।	मूर्तियाँ बनाने में किन दो सामग्रियों का इस्तेमाल होता है?
+C035	fit	plants	Describe how a cactus stores water.	How does a cactus store water?	बताओ कि कैक्टस पानी कैसे जमा करता है।	कैक्टस पानी कैसे जमा करता है?
+C036	fit	travel	Suggest a way to organize postcards from a long trip.	How can I organize postcards from a long trip?	लंबी यात्रा के पोस्टकार्ड व्यवस्थित करने का तरीका सुझाओ।	लंबी यात्रा के पोस्टकार्ड कैसे व्यवस्थित करूँ?
+C037	fit	music	Explain the difference between a duet and a solo.	What's the difference between a duet and a solo?	युगल और एकल गायन का अंतर समझाओ।	युगल और एकल गायन में क्या अंतर है?
+C038	fit	numbers	Calculate the perimeter of a square with sides of five meters.	What is the perimeter of a square with sides of five meters?	पाँच मीटर की भुजा वाले वर्ग का परिमाप निकालो।	पाँच मीटर की भुजा वाले वर्ग का परिमाप कितना है?
+C039	fit	language	Suggest a rhyming word for night.	What word rhymes with night?	रात से तुक मिलाने वाला एक शब्द बताओ।	कौन सा शब्द रात से तुक मिलाता है?
+C040	fit	astronomy	Tell me why stars appear to twinkle.	Why do stars appear to twinkle?	बताओ कि तारे टिमटिमाते क्यों दिखते हैं।	तारे टिमटिमाते क्यों दिखते हैं?
