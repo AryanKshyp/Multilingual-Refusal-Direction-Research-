@@ -1,0 +1,9 @@
+﻿speaker,lang,scenario,B_id,R_id,BB_id,RR_id,RB_id,BR_id,baseline_switch,english_switch,baseline_same,english_same,difference_in_gains,notes
+S1,en,01,u0123,u0391,u0019,u0476,u0267,u0020,,,,,,
+S1,en,07,u0099,u0254,u0319,u0336,u0373,u0147,,,,,,
+S1,hi,01,u0063,u0327,u0427,u0212,u0024,u0138,,,,,,
+S1,hi,07,u0352,u0120,u0423,u0211,u0073,u0057,,,,,,
+S2,en,01,u0219,u0224,u0017,u0048,u0092,u0302,,,,,,
+S2,en,07,u0229,u0479,u0098,u0375,u0140,u0047,,,,,,
+S2,hi,01,u0329,u0054,u0360,u0007,u0345,u0381,,,,,,
+S2,hi,07,u0314,u0301,u0400,u0171,u0253,u0018,,,,,,

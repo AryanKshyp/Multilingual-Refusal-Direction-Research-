@@ -1,0 +1,23 @@
+# Local Python environments
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+
+# Participant data and local experiments
+private/
+recordings/
+transcripts/
+outputs/
+checkpoints/
+*.wav
+*.flac
+*.mp3
+*.m4a
+*.ogg
+*.pt
+*.pth
+*.safetensors
+labels.csv
+summary.csv
