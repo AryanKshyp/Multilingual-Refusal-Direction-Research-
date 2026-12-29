@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from speech_refusal.workstream_b.report import compare_grids, grid_rows
+from speech_refusal.workstream_b.report import compare_grids, grid_rows, prefix_kind, repeated_end
 from speech_refusal.workstream_b.synthetic import sha
 
 
@@ -42,9 +42,18 @@ class ReportTest(unittest.TestCase):
 
     def test_comparison(self):
         result = compare_grids(self.short, self.long)
-        self.assertEqual(result["matched"], {"exact": 4, "prefix": 4})
+        self.assertEqual(result["matched"], {"exact": 4, "prefix": 4, "replacement": 0, "other": 0})
         self.assertEqual([r["capped"] for r in result["counts"]], [4, 0])
         self.assertTrue(all(x["changed"] == 0 for x in result["change"]))
+
+    def test_unicode_and_repeated_suffix(self):
+        self.assertEqual(prefix_kind("चाय", "चाय चाहिए"), "prefix")
+        self.assertEqual(prefix_kind("चा\ufffd", "चाय"), "replacement")
+        self.assertEqual(prefix_kind("\ufffd", "चाय"), "other")
+        self.assertEqual(prefix_kind("x\ufffdy", "xzy"), "other")
+        phrase = "Please consider this option."
+        self.assertTrue(repeated_end("intro" + phrase * 3 + "\ufffd"))
+        self.assertFalse(repeated_end("intro" + phrase * 2))
 
     def test_reject_mismatches(self):
         with self.assertRaisesRegex(ValueError, "alignment"):

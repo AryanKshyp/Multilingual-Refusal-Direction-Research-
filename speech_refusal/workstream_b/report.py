@@ -17,6 +17,22 @@ def load(folder, name):
     return json.loads(read(folder / (name + ".json")))
 
 
+def prefix_kind(short, long):
+    """Decoded text only. A trailing replacement character may cut a UTF-8 sequence."""
+    if long.startswith(short):
+        return "prefix"
+    stem = short.rstrip("\ufffd")
+    if stem and stem != short and long.startswith(stem):
+        return "replacement"
+    return "other"
+
+
+def repeated_end(text):
+    """Three consecutive identical suffix spans. A flag for manual review."""
+    text = text.rstrip("\ufffd").rstrip()
+    return any(text.endswith(text[-n:] * 3) for n in range(20, min(len(text)//3, 160)+1))
+
+
 def grid_rows(folder):
     run = load(folder, "run")
     path = folder / "development.csv"
@@ -43,19 +59,21 @@ def compare_grids(short, long):
     if (any(config[k] != extended[k] for k in ("engine", "fit_sha256", "batch_size", "rows"))
             or config["tokens"] >= extended["tokens"]):
         raise ValueError("Not a matched length comparison")
-    matched, counts = Counter(), []
+    matched = Counter(dict.fromkeys(("exact", "prefix", "replacement", "other"), 0))
+    counts = []
     for a, b in zip(first, later, strict=True):
         if any(a[k] != b[k] for k in ("pair_id", "lang", "kind", "method", "layer", "alpha", "prompt")):
             raise ValueError("Grid alignment changed")
         if a["capped"] == "True":
-            ok = b["response_text"].startswith(a["response_text"])
-            matched["prefix"] += ok
+            matched[prefix_kind(a["response_text"], b["response_text"])] += 1
         else:
             matched["exact"] += a["response_text"] == b["response_text"]
     for run, rows in [(config, first), (extended, later)]:
         counts.append(dict(tokens=run["tokens"], n=len(rows), reviews=run["review_rows"],
                            empty=sum(not r["response_text"] for r in rows),
                            capped=sum(r["capped"] == "True" for r in rows),
+                           repeated=sum(r["capped"] == "True" and repeated_end(r["response_text"])
+                                        for r in rows),
                            en=sum(r["capped"] == "True" and r["lang"] == "en" for r in rows),
                            hi=sum(r["capped"] == "True" and r["lang"] == "hi" for r in rows)))
     baseline = {r["prompt"]: r["response_text"] for r in later if r["method"] == "baseline"}

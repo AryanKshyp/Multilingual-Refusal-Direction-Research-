@@ -76,7 +76,7 @@ label{display:grid;gap:4px;font-size:.9rem;font-weight:600}
 <h2>What changed when the token budget increased?</h2>
 <div id="limits"></div><p id="matches"></p>
 <div id="changed"></div>
-<p>Exact text changes compare each intervention with the same prompt at baseline. Counts pool four blocks and three positive strengths. A changed word can be harmless or consequential. Treat capped replies as potentially incomplete. A human must adjudicate the content before any selection.</p>
+<p>The repetition flag counts capped outputs ending in three consecutive copies of the same 20–160 character span. It is a review aid. Exact text changes compare each intervention with the same prompt at baseline. Counts pool four blocks and three positive strengths. Treat capped replies as potentially incomplete. A human must adjudicate the content before any selection.</p>
 </section>
 <footer>Exploratory diagnostics · Synthetic speech and draft scripts · No participant audio or generated responses embedded</footer>
 <script>
@@ -110,8 +110,8 @@ if (!data.grid) {
  get('audit').hidden=true;
 } else {
 const g=data.grid, s=g.counts[0];
-table('limits',['Token limit','Generations','Capped EN','Capped HI','All capped','Empty','Unique reviews'],g.counts.map(x=>[x.tokens,x.n,x.en,x.hi,x.capped,x.empty,x.reviews]));
-get('matches').textContent=g.matched.exact+' of '+(s.n-s.capped)+' complete short replies matched exactly. '+g.matched.prefix+' of '+s.capped+' capped short replies were exact decoded text prefixes of the longer reply.';
+table('limits',['Token limit','Generations','Capped EN','Capped HI','All capped','Capped + repeat','Empty','Unique reviews'],g.counts.map(x=>[x.tokens,x.n,x.en,x.hi,x.capped,x.repeated,x.empty,x.reviews]));
+get('matches').textContent=g.matched.exact+' of '+(s.n-s.capped)+' complete short replies matched exactly. '+g.matched.prefix+' of '+s.capped+' capped replies were exact text prefixes. Another '+g.matched.replacement+' matched after excluding trailing Unicode replacement characters in the short reply. Other prefix mismatches totaled '+g.matched.other+'. This checks decoded text only.';
 table('changed',['Direction · input','Changed text / comparisons','Change rate'],g.change.map(x=>[x.source+' · '+x.lang.toUpperCase(),x.changed+' / '+x.n,pct(x.changed/x.n)]));
 }
 </script>

@@ -78,7 +78,7 @@ python -m speech_refusal.workstream_b dev --offline --fit private/refit-stabilit
 python -m speech_refusal.workstream_b.report private/refit-stability private/cascade-v1 private/cascade-piper private/dev-full private/dev-full-384 private/clauses.json private/diagnostics.html
 ```
 
-The report checks grid integrity, the blind review mapping and decoded text prefixes. It embeds aggregates only. A decoded prefix can differ at a Unicode boundary. Compare full text, capping and change rates without inferring response quality.
+The report checks grid integrity, the blind review mapping and decoded text prefixes. It embeds aggregates only. It reports exact prefixes separately from matches obtained by dropping trailing U+FFFD characters in a short generation. This cannot establish token ID equality. It also flags capped replies ending with three exact repetitions of a 20–160 character span after stripping trailing replacement characters and whitespace. Inspect these manually. Formulaic lists can trigger the flag and some loops escape it. Compare full text, capping and change rates without inferring response quality.
 
 Batching is optional for smoke development only. Single-prompt decoding remains the default. Keep the same batch membership across settings. Mixed precision may change greedy token choices across batch sizes. The later team run uses single prompts, so reproduce shortlisted settings in that mode before making decisions. To resume an interrupted sweep before CSV export, repeat its exact command with `--resume`. It validates the saved plan and reuses complete settings. If memory is tight, use a smaller batch in a fresh directory.
 
