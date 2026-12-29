@@ -52,7 +52,25 @@ Resample the 12 scenarios together across conditions 5,000 times, with the fitte
 
 The clause audit splits each full transcript at every possible word boundary. It retains all splits minimizing prefix plus suffix edit distance to the reference. Its lower and upper bounds cover tied alignments. Compare BB with RB and BR with RR. If transcript endings differ, the intended wording control no longer holds literally. Even exact matches can share errors. Word error rate uses pooled edits divided by pooled reference words after Unicode normalization, case folding and punctuation splitting. It is sensitive to spelling and number formats.
 
+### Check specificity on clean scripts
+
+The report also compares BR minus RB against the question–imperative control on each scenario. To export those results independently, run
+
+```sh
+python -m speech_refusal.workstream_b.specificity private/cascade-v1 private/refit-stability private/specificity.json
+```
+
+Per block, language and vector source, subtract the control's reversal contrast before averaging. Positive values indicate stronger separation than the control on this scale. Inspect all three means obtained by leaving out one domain. Enumerate all 4,096 sign assignments to the 12 differences and compare absolute means with ties included. Apply Holm across 4 blocks × 2 languages × 2 sources. This post hoc reference assumes independent scenarios with sign-symmetric differences under the null. Shared domains, reviewer choices and selection of this family after inspection limit inference. The adjustment does not cover other analyses. Keep all settings visible and use fresh scenarios for confirmation.
+
 ## Generate and audit full development sweeps
+
+For a speech and representation report before development decoding finishes, omit both grid paths.
+
+```sh
+python -m speech_refusal.workstream_b.report private/refit-stability private/cascade-v1 private/cascade-piper private/clauses.json private/speech.html
+```
+
+For the full audit, run
 
 ```sh
 python -m speech_refusal.workstream_b dev --offline --fit private/refit-stability --tokens 128 --batch-size 64 --out private/dev-full

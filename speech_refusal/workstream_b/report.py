@@ -6,6 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 from .synthetic import sha
+from .specificity import analyze as specificity
 
 
 def read(file):
@@ -67,9 +68,11 @@ def compare_grids(short, long):
     return dict(counts=counts, matched=matched, change=change)
 
 
-def collect(fit, primary, secondary, short, long):
+def collect(fit, primary, secondary, short=None, long=None):
     assert_id = sha(fit / "fit.json")
-    if any(load(folder, "run")["fit_sha256"] != assert_id for folder in (short, long)):
+    if (short is None) != (long is None):
+        raise ValueError("Supply both grids or neither")
+    if short and any(load(folder, "run")["fit_sha256"] != assert_id for folder in (short, long)):
         raise ValueError("Wrong development fit")
     choices, recognition, contrasts = [], [], []
     for folder, modes in ((primary, ("clean", "150", "195")), (secondary, ("default",))):
@@ -100,13 +103,19 @@ def collect(fit, primary, secondary, short, long):
                         raise ValueError("Incomplete recognition metrics")
                     rec[task] = sum(r["edits"] for r in subset) / sum(r["reference_words"] for r in subset)
                 recognition.append(rec)
-    return dict(grid=compare_grids(short, long), contrasts=contrasts, choices=choices,
-                recognition=recognition, fit=load(fit, "fit")["robustness"])
+    meta = load(fit, "fit")
+    return dict(grid=compare_grids(short, long) if short else None, contrasts=contrasts, choices=choices,
+                specificity=specificity(load(primary, "projections"), meta["layers"]),
+                recognition=recognition, fit=meta["robustness"])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for field in ("fit", "primary", "secondary", "short", "long", "clauses", "out"):
+    for field in ("fit", "primary", "secondary"):
+        parser.add_argument(field, type=Path)
+    for field in ("short", "long"):
+        parser.add_argument(field, type=Path, nargs="?")
+    for field in ("clauses", "out"):
         parser.add_argument(field, type=Path)
     args = vars(parser.parse_args())
     out = args.pop("out")

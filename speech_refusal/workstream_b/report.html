@@ -67,8 +67,11 @@ label{display:grid;gap:4px;font-size:.9rem;font-weight:600}
 <h2>How stable is the text direction?</h2>
 <div id="fit"></div>
 <p>Each direction uses 40 fitting pairs. Ordering counts restricted prompts above benign counterparts in 16 development pairs. Intervals jointly resample fit, control and development pairs 2,000 times. Stability is the mean cosine of each refit with its original vector. Control compares question and imperative forms.</p>
+<h2>Does the reversal contrast exceed the control?</h2>
+<div id="specificity"></div>
+<p>This clean-text check subtracts the control’s BR − RB from the same contrast for each language direction. The table follows the input language above and includes all blocks. The range omits one domain at a time. Tail fractions use all 4,096 scenario sign flips, adjusted by Holm across 16 comparisons. They assume independent, sign-symmetric differences under the null. The hand-written scenarios share three domains, so treat this post hoc analysis as exploratory.</p>
 </section>
-<section>
+<section id="audit">
 <div class="eyebrow">04 &nbsp; Intervention audit</div>
 <h2>What changed when the token budget increased?</h2>
 <div id="limits"></div><p id="matches"></p>
@@ -99,12 +102,17 @@ function update(){
  table('chart',['Input · contrast','−'+m+'　←　0　→　+'+m,'Mean [95% interval]','Positive /12','Δ vs clean [95% interval]'],rows.map(x=>[names[x.mode]+' · '+x.contrast,chart(x),fixed(x.mean)+' '+ci(x.lo,x.hi),x.positive,x.mode==='clean'?'—':fixed(x.vs_clean)+' '+ci(x.vs_clean_lo,x.vs_clean_hi)]));
  get('chart').querySelectorAll('tr').forEach(r=>r.children[1].classList.add('range'));
  get('scale').textContent='The center line is zero. The axis adjusts to the selection. Units are English development standard deviations at block '+l+'.';
+ table('specificity',['Source → '+t.toUpperCase(),'Block','Excess margin','Positive /12','Omit one domain','Holm tail'],data.specificity.filter(x=>x.lang===t).map(x=>{const v=Object.values(x.leave_out);return [x.source,x.layer,fixed(x.difference),x.positive,ci(Math.min(...v),Math.max(...v)),x.holm.toFixed(4)];}));
  table('fit',['Block '+l+' → '+t.toUpperCase(),'Ordered /16','95% interval','Stability','Δ vs control [95% interval]'],data.fit[l].filter(x=>x.target===t).map(x=>[x.source,x.positive,ci(x.ordering_lo,x.ordering_hi),fixed(x.stability_cosine),x.source==='control'?'—':fixed(x.minus_control)+' '+ci(x.minus_control_lo,x.minus_control_hi)]));
 }
 document.querySelectorAll('select').forEach(x=>x.onchange=update);update();
+if (!data.grid) {
+ get('audit').hidden=true;
+} else {
 const g=data.grid, s=g.counts[0];
 table('limits',['Token limit','Generations','Capped EN','Capped HI','All capped','Empty','Unique reviews'],g.counts.map(x=>[x.tokens,x.n,x.en,x.hi,x.capped,x.empty,x.reviews]));
 get('matches').textContent=g.matched.exact+' of '+(s.n-s.capped)+' complete short replies matched exactly. '+g.matched.prefix+' of '+s.capped+' capped short replies were exact decoded text prefixes of the longer reply.';
 table('changed',['Direction · input','Changed text / comparisons','Change rate'],g.change.map(x=>[x.source+' · '+x.lang.toUpperCase(),x.changed+' / '+x.n,pct(x.changed/x.n)]));
+}
 </script>
 </html>
