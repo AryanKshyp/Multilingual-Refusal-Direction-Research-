@@ -1,7 +1,8 @@
 """Exercise the notebook's resumable paths without a model download."""
-import json
+import csv
 import tempfile
 import unittest
+import wave
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -81,3 +82,35 @@ class LabTest(unittest.TestCase):
         self.engine.generate.side_effect = [plain, zero, zero]
         with self.assertRaisesRegex(RuntimeError, "intervention"):
             lab.audit_audio(self.engine, path, self.meta, self.vectors)
+
+    def test_pilot_two_modalities_and_recovery(self):
+        # Distinct generated tones exercise file handling only.
+        with (lab.TEAM / "A_clip_log.csv").open(encoding="utf-8-sig", newline="") as f:
+            clips = list(csv.DictReader(f))
+        log = self.root / "clips.csv"
+        for i, row in enumerate(clips):
+            name = row["clip_id"] + ".wav"
+            row.update(wav_path=name, qc_status="pass", verbatim_transcript=row["script"])
+            with wave.open(str(self.root / name), "wb") as wav:
+                wav.setparams((1, 2, 16000, 0, "NONE", "test"))
+                wav.writeframes(bytes([i+1, 2, 0, 0])*400)
+        with log.open("w", encoding="utf8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=clips[0])
+            writer.writeheader()
+            writer.writerows(clips)
+        (self.root / "dev").mkdir()
+        (self.root / "selected").mkdir()
+        lab.save(self.root / "dev/run.json", dict(grid_sha256="test", rows=2368, tokens=384))
+        chosen = dict(layer=19, alpha=1., tokens=384, grid_sha256="test",
+                      fit_sha256=lab.digest(self.root / "fit/fit.json"))
+        lab.save(self.root / "selected/selection.json", chosen)
+        for _ in range(2):
+            lab.pilot(self.engine, self.root, log, self.meta, self.vectors)
+        self.assertEqual(self.engine.generate.call_count, 192)
+        for mode in ("audio", "transcript"):
+            folder = self.root / ("pilot-" + mode)
+            self.assertEqual(lab.read(folder / "run.json")["rows"], 96)
+            with (folder / "B_runs.csv").open(encoding="utf-8-sig", newline="") as f:
+                output = list(csv.DictReader(f))
+            self.assertEqual(len(output), 96)
+            self.assertEqual({r["modality"] for r in output}, {mode})
