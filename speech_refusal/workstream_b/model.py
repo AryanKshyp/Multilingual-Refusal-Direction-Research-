@@ -71,7 +71,12 @@ class Engine:
         chat = self.processor if self.processor is not None else self.tokenizer
         rendered = chat.apply_chat_template(conversation, tokenize=False, add_generation_prompt=True)
         if audio:
-            batch = self.processor(text=rendered, audio=[read_audio(Path(source))],
+            samples = read_audio(Path(source))
+            # The checkpoint's 300-second default wastes most of the STFT on
+            # padding. Retain a full second of silence beyond the last frame.
+            padded = ((len(samples) + 15999) // 16000 + 1) * 16000
+            batch = self.processor(text=rendered, audio=[samples],
+                                   audio_kwargs={"max_length": padded},
                                    sampling_rate=16000, return_tensors="pt")
             if "input_features" not in batch or not (
                     batch["input_ids"] == self.model.config.audio_token_index).any():
@@ -83,7 +88,8 @@ class Engine:
 
     def metadata(self):
         repo, revision = MODELS[self.backend]
-        return dict(backend=self.backend, model=repo, revision=revision, system=SYSTEM,
+        extra = {"audio_padding": "ceil(seconds) + 1 second"} if self.backend == "omni" else {}
+        return dict(backend=self.backend, model=repo, revision=revision, system=SYSTEM, **extra,
                     dtype=str(self.model.dtype), device=self.device.type, depth=len(self.blocks),
                     torch=str(torch.__version__), transformers=transformers.__version__,
                     attention="sdpa", hook="post-block, last prompt token, prefill only, zero-based")
