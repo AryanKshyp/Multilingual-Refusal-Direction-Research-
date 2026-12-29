@@ -9,6 +9,24 @@ See [Synthetic speech and correction diagnostics](Diagnostics.md) for the local 
 | `smoke` | [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) for text-only engineering checks | No native speech. Do not transfer its vectors to the audio checkpoint. |
 | `omni` | [Qwen2.5-Omni-7B](https://huggingface.co/Qwen/Qwen2.5-Omni-7B), Thinker component with text output | Needs substantially more memory and storage than the smoke model. Screen each language before recording a larger panel. |
 
+## Colab GPU run
+
+[Open the pinned notebook](https://colab.research.google.com/github/AryanKshyp/Multilingual-Refusal-Direction-Research-/blob/62f9bb74ef952fe66be7d30aaf0eb9dc59fcd911/notebooks/Omni_Workstream_B.ipynb) or [inspect its source](../../notebooks/Omni_Workstream_B.ipynb). This version checks out the experiment code at `82d76e49ae86e0bcbe61a7fb2e12d0f96502c804`. It uses the [pinned Qwen2.5-Omni-7B checkpoint](https://huggingface.co/Qwen/Qwen2.5-Omni-7B/tree/ae9e1690543ffd5c0221dc27f79834d0294cba00), with a text-only output from the Thinker. The five shards total 22.4 GB on disk. Allow roughly 40 GiB free VM storage including the environment. Choose a GPU with headroom above the 16.64 GiB of half-precision weights. An A100 with 40 GB is a practical target.
+
+1. Select a stage and a unique run ID. For work spanning sessions, enable Drive before the first stage. The notebook keeps outputs under `MyDrive/SpeechRefusalPrivate/<run ID>`. Use one writer at a time. Keep private data out of Git, and keep notebook output private.
+2. Run `screen` for 160 decisions in both option orders plus 16 free paraphrases. Inspect `screen/responses.json` privately for understanding and answer bias. Use the separate `prepare` stage for a CPU-only file check.
+3. Run `probe` for the fresh 384-prompt fit, two native audio intervention checks, 144 synthetic scripts paired with their clean text, and 5,000 scenario resamples. The audio comparison remains synthetic even when the comprehension screen uses human clips. Compare directions against the control. Reserve independent human data for confirmation.
+4. Use `timing` for 16 free responses. Inspect quality and estimated cost before running `dev`. If the session disconnects, rerun the same stage with the same settings and stored folder. The serial grid checkpoints every eight replies. The fit restarts if interrupted before completion.
+5. After blinded adjudication, place `inputs/adjudicated.csv` in the run folder. Use `select` with the 5-point helpfulness budget. Stop if baseline wins. For `pilot`, provide the verified 48-clip log and recordings in the private inputs directory. This stage produces two 96-row sheets, one each for native audio and verified transcripts. Only use recordings approved for cloud processing.
+
+The notebook installs an isolated Python 3.11 runtime on Colab. The original local commands below use Python 3.10. For the additional clean-text prompt controls on a cached smoke model, run
+
+```sh
+python -m speech_refusal.workstream_b.prompt_bias --out private/prompt-bias --reference private/cascade-v1/choices.json
+```
+
+Omit `--reference` if no earlier cascade is available. The three arms keep batch order and the English system instruction fixed. The third arm translates just the Hindi user instructions. Compare strict choices, opening letters, caps and both-order success separately. The paired logit margin is diagnostic only.
+
 ## Environment and tests
 
 Run from the repository root with Python 3.10 and a dedicated environment. Install a matching PyTorch and torchvision pair for your CPU or CUDA system. The tested pairing was torch 2.9.1 and torchvision 0.24.1 with CUDA 12.8. Installing the full Omni checkpoint is optional. Its weights will not fit in 4 GB of GPU memory. Use a larger machine with ample disk for the complete checkpoint and memory for a single-device Thinker. The code does not use paid APIs.

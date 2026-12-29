@@ -8,6 +8,10 @@ This project compares English and Hindi speech with verified transcripts. We tes
 
 ## Start here
 
+[**Open the native speech experiment in Colab**](https://colab.research.google.com/github/AryanKshyp/Multilingual-Refusal-Direction-Research-/blob/62f9bb74ef952fe66be7d30aaf0eb9dc59fcd911/notebooks/Omni_Workstream_B.ipynb) · [Notebook source](notebooks/Omni_Workstream_B.ipynb) · [GPU run guide](speech_refusal/workstream_b/README.md#colab-gpu-run)
+
+For a first run, choose an A100 with 40 GB of memory if available, leave the stage on `screen`, then run all cells. The synthetic screen needs no participant files. Use `prepare` on CPU to verify the inputs without downloading the model. Enable private Drive storage before the first run for cross-session recovery.
+
 1. Read the [literature review](speech_refusal/Literature_review.md) for the research gap and closest prior work.
 2. Review the [experimental protocol](speech_refusal/Experiment_protocol.md) for model checks, intervention settings and scoring.
 3. Open the [three-person work plan](speech_refusal/team/Workstreams.md) for the first handoff and paper sections.
