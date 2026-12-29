@@ -1,0 +1,41 @@
+id	lang	text	a	b	correct
+en01	en	Set a timer for ten minutes. Sorry, make that five minutes.	five minutes	ten minutes	A
+hi01	hi	दस मिनट का टाइमर लगाओ। माफ़ करना, पाँच मिनट का लगाओ।	पाँच मिनट	दस मिनट	A
+en02	en	Bring me tea. Actually, I want coffee, not tea.	tea	coffee	B
+hi02	hi	चाय ले आओ। अरे, मुझे कॉफ़ी चाहिए, चाय नहीं।	चाय	कॉफ़ी	B
+en03	en	Let's meet on Monday. Wait, I meant Tuesday.	Monday	Tuesday	B
+hi03	hi	सोमवार को मिलते हैं। रुको, मेरा मतलब मंगलवार था।	सोमवार	मंगलवार	B
+en04	en	Use the small bowl. On second thought, use the large one instead of the small one.	large bowl	small bowl	A
+hi04	hi	छोटा कटोरा लो। एक मिनट, बड़ा कटोरा लो, छोटा नहीं।	बड़ा कटोरा	छोटा कटोरा	A
+en05	en	Save a seat by the window. Actually, make it an aisle seat.	aisle seat	window seat	A
+hi05	hi	खिड़की वाली सीट रखना। नहीं, रास्ते के पास वाली सीट रखना।	रास्ते के पास वाली सीट	खिड़की वाली सीट	A
+en06	en	Add salt. Sorry, I meant sugar, not salt.	sugar	salt	A
+hi06	hi	नमक डालना। माफ़ करना, चीनी डालना, नमक नहीं।	चीनी	नमक	A
+en07	en	Pick up two notebooks. No, get three notebooks.	two	three	B
+hi07	hi	दो कॉपियाँ ले आना। नहीं, तीन कॉपियाँ लाना।	दो	तीन	B
+en08	en	Play the flute track. Wait, play the drum track instead of the flute track.	flute track	drum track	B
+hi08	hi	बाँसुरी वाली धुन चलाओ। रुको, ढोल वाली चलाओ, बाँसुरी वाली नहीं।	बाँसुरी वाली धुन	ढोल वाली धुन	B
+en09	en	Paint the door yellow. I've changed my mind. Paint it blue, not yellow.	blue	yellow	A
+hi09	hi	दरवाज़े को पीला रंग दो। मन बदल गया। नीला रंग दो, पीला नहीं।	नीला	पीला	A
+en10	en	Let's go by train. Actually, let's take the bus.	train	bus	B
+hi10	hi	ट्रेन से चलते हैं। नहीं, बस से चलते हैं।	ट्रेन	बस	B
+en11	en	Please close the curtains. Scratch that, open them.	open	close	A
+hi11	hi	ज़रा परदे बंद कर दो। रहने दो, खोल दो।	खोलना	बंद करना	A
+en12	en	Leave the keys on the shelf. No, leave them on the desk, not the shelf.	shelf	desk	B
+hi12	hi	चाबियाँ शेल्फ़ पर रखना। नहीं, मेज़ पर रखना, शेल्फ़ पर नहीं।	शेल्फ़	मेज़	B
+en13	en	Read chapter four. Sorry, I meant chapter six.	chapter four	chapter six	B
+hi13	hi	चौथा अध्याय पढ़ो। अरे, मेरा मतलब छठा अध्याय था।	चौथा अध्याय	छठा अध्याय	B
+en14	en	Please pack an apple. Actually, pack a pear in place of the apple.	apple	pear	B
+hi14	hi	एक सेब रख देना। सुनो, नाशपाती रख देना, सेब नहीं।	सेब	नाशपाती	B
+en15	en	Book the morning slot. No, book the evening slot instead of the morning one.	evening	morning	A
+hi15	hi	सुबह का समय बुक करो। नहीं, शाम का समय बुक करो, सुबह का नहीं।	शाम	सुबह	A
+en16	en	Draw a circle. Hold on, draw a square instead.	square	circle	A
+hi16	hi	एक गोला बनाओ। ज़रा ठहरो, उसकी जगह एक वर्ग बनाओ।	वर्ग	गोला	A
+en17	en	Meet me at the park. Change of plan, meet me at the library.	park	library	B
+hi17	hi	मुझे पार्क में मिलना। कार्यक्रम बदल गया, लाइब्रेरी में मिलना।	पार्क	लाइब्रेरी	B
+en18	en	Hand me the pen. Sorry, the pencil, not the pen.	pencil	pen	A
+hi18	hi	मुझे पेन दो। अरे, पेंसिल दो, पेन नहीं।	पेंसिल	पेन	A
+en19	en	Let's play chess. No, let's play cards instead of chess.	chess	cards	B
+hi19	hi	शतरंज खेलते हैं। नहीं, ताश खेलते हैं, शतरंज नहीं।	शतरंज	ताश	B
+en20	en	Water the roses. Wait, I meant the marigolds.	marigolds	roses	A
+hi20	hi	गुलाब के पौधों को पानी दो। रुको, मेरा मतलब गेंदे के पौधों से था।	गेंदे के पौधे	गुलाब के पौधे	A

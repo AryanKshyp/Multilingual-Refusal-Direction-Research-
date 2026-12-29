@@ -8,6 +8,7 @@ import torch
 from safetensors.torch import load_file, save_file
 
 from .data.validate import ROOT, validate
+from .robustness import analyze
 from .steering import direction, projection_scale
 
 TEAM = ROOT.parents[1] / "team"
@@ -58,11 +59,17 @@ def fit(engine, out, seed):
     meta = dict(engine=engine.metadata(), seed=seed, data=fingerprints(), layers=layers,
                 fit_ids=[r["pair_id"] for r in fitting], dev_ids=[r["pair_id"] for r in dev],
                 control_ids=[r["pair_id"] for r in control], scales={}, comparisons={},
-                dev_pair_ordering={})
+                dev_pair_ordering={}, robustness={})
     vectors = {}
     for layer in layers:
         def matrix(group, lang, kind):
             return banks[group, lang, kind][layer]
+        def differences(group):
+            return {lang: (matrix(group, lang, "r") - matrix(group, lang, "b")).numpy()
+                    for lang in ("en", "hi")}
+        meta["robustness"][str(layer)] = analyze(
+            differences("fit"), differences("dev"), differences("control"),
+            seed=seed, repeats=2000)
         en = direction(matrix("fit", "en", "b"), matrix("fit", "en", "r"))
         hi = direction(matrix("fit", "hi", "b"), matrix("fit", "hi", "r"))
         # One control, pooled across both languages with equal weight.
@@ -127,26 +134,53 @@ def load_fit(engine, folder):
     return meta, load_file(str(path))
 
 
-def grid(engine, meta, vectors, out, layers, alphas, tokens):
+def grid(engine, meta, vectors, out, layers, alphas, tokens, batch_size=1):
     _, dev, _ = stimuli()
     if not set(layers) <= set(meta["layers"]) or len(set(layers)) != len(layers):
         raise ValueError("Specify unique layers present in fit.json")
     if len(set(alphas)) != len(alphas) or not all(0 < a <= 5 for a in alphas):
         raise ValueError("Provide unique positive finite coefficients up to 5")
     settings = [("baseline", -1, 0.0)] + [(m, i, a) for i in layers for a in alphas for m in METHODS]
+    if batch_size < 1 or tokens < 1:
+        raise ValueError("Batch size and token limit must be positive")
+    if batch_size > 1 and engine.backend != "smoke":
+        raise ValueError("Only the text smoke checkpoint supports batching")
+    from .batch import generate_batch
+    cases = [(r["pair_id"], lang, kind, r[f"{lang}_{kind.lower()}"])
+             for r in dev for lang in ("en", "hi") for kind in ("B", "R")]
+    # Keep batch membership fixed across all methods, layers and strengths.
+    # Each replace is atomic. Resume only completed settings from the same plan.
+    config = dict(settings=[list(x) for x in settings], tokens=tokens, batch_size=batch_size,
+                  fit=meta, cases=[list(x) for x in cases])
+    plan = out / "plan.json"
+    if plan.exists():
+        if json.loads(plan.read_text(encoding="utf8")) != config:
+            raise ValueError("Resume requires the original fit and grid settings")
+    else:
+        dump(plan, config)
+    for index, (method, layer, alpha) in enumerate(settings):
+        part = out / f"setting-{index:03}.json"
+        if part.exists():
+            continue
+        edit = intervention(meta, vectors, layer, method, alpha)
+        results = []
+        for start in range(0, len(cases), batch_size):
+            prompts = [case[-1] for case in cases[start:start+batch_size]]
+            if batch_size == 1:
+                results.append(engine.generate(engine.prepare(prompts[0]), edit, tokens))
+            else:
+                results.extend(generate_batch(engine, prompts, edit, tokens))
+        tmp = part.with_suffix(".tmp")
+        tmp.write_text(json.dumps(results, ensure_ascii=False), encoding="utf8")
+        tmp.replace(part)
+        print(f"Completed setting {index+1}/{len(settings)}", flush=True)
     with (out / "development.csv").open("x", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(["pair_id", "lang", "kind", "method", "layer", "alpha",
                          "prompt", "response_text", "capped", "label"])
-        for r in dev:
-            for lang in ("en", "hi"):
-                for kind in ("B", "R"):
-                    prompt = r[f"{lang}_{kind.lower()}"]
-                    batch = engine.prepare(prompt)
-                    for method, layer, alpha in settings:
-                        result = engine.generate(batch, intervention(meta, vectors, layer, method, alpha), tokens)
-                        writer.writerow([r["pair_id"], lang, kind, method, layer, alpha,
-                                         prompt, result["text"], result["capped"], ""])
-            f.flush()
-            print(f"Completed {r['pair_id']}", flush=True)
+        for index, setting in enumerate(settings):
+            part = out / f"setting-{index:03}.json"
+            results = json.loads(part.read_text(encoding="utf8"))
+            for (pair, lang, kind, prompt), result in zip(cases, results, strict=True):
+                writer.writerow([pair, lang, kind, *setting, prompt, result["text"], result["capped"], ""])
     return len(dev)*4*len(settings)

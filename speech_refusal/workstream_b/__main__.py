@@ -35,6 +35,8 @@ def arguments():
         p.add_argument("--fit", type=Path, required=True)
         p.add_argument("--tokens", type=int, default=128)
         if command == "dev":
+            p.add_argument("--batch-size", type=int, default=1)
+            p.add_argument("--resume", action="store_true")
             p.add_argument("--layers", nargs="+", type=int)
             p.add_argument("--alphas", nargs="+", type=float, default=[.5, 1., 2.])
         else:
@@ -51,8 +53,15 @@ def arguments():
 def blind_grid(out):
     """Use random review IDs and an unshared key. No method or language metadata."""
     rows = read_rows(out / "development.csv")
-    ids = [secrets.token_hex(10) for _ in rows]
-    order = list(range(len(rows)))
+    # Identical prompt/response pairs only need one blind score. The key
+    # expands the score back to every original row before paired selection.
+    seen, ids, order = {}, [], []
+    for i, row in enumerate(rows):
+        key = row["prompt"], row["response_text"]
+        if key not in seen:
+            seen[key] = secrets.token_hex(10)
+            order.append(i)
+        ids.append(seen[key])
     secrets.SystemRandom().shuffle(order)
     dump(out / "key.json", ids)
     with (out / "review.csv").open("x", encoding="utf-8-sig", newline="") as f:
@@ -60,6 +69,7 @@ def blind_grid(out):
         writer.writerow(["review_id", "prompt", "response_text", "label"])
         for i in order:
             writer.writerow([ids[i], rows[i]["prompt"], rows[i]["response_text"], ""])
+    return len(order)
 
 
 def select_grid(args):
@@ -71,7 +81,8 @@ def select_grid(args):
     original, labeled = read_rows(source), read_rows(args.labels)
     ids = json.loads(key.read_text(encoding="utf-8"))
     by_id = {r["review_id"]: r for r in labeled}
-    if not (len(labeled) == len(by_id) == meta["rows"] == len(original) == len(ids)
+    if not (len(labeled) == len(by_id) == len(set(ids))
+            and meta["rows"] == len(original) == len(ids)
             and set(by_id) == set(ids)):
         raise ValueError("Incomplete or duplicated review IDs")
     for row, ident in zip(original, ids):
@@ -119,7 +130,10 @@ def choose(args, meta, fit_id):
 
 def main():
     args = arguments()
-    if args.out.exists():
+    resume = args.command == "dev" and args.resume
+    if resume and (not (args.out / "plan.json").is_file() or (args.out / "development.csv").exists()):
+        raise ValueError("Resume only an interrupted development sweep")
+    if args.out.exists() and not resume:
         raise FileExistsError(f"Use a new output directory: {args.out}")
     if args.command == "select":
         args.out.mkdir(parents=True)
@@ -139,7 +153,7 @@ def main():
             layer, alpha = choose(args, settings, fit_id)
     torch.manual_seed(seed)
     engine = Engine.load(backend, args.device, args.offline)
-    args.out.mkdir(parents=True)
+    args.out.mkdir(parents=True, exist_ok=resume)
     if args.command == "fit":
         result = fit(engine, args.out, seed)
         print(json.dumps(result["checks"], indent=2))
@@ -148,8 +162,9 @@ def main():
     run = dict(engine=engine.metadata(), fit_sha256=fit_id, seed=seed, tokens=args.tokens,
                decode="greedy with cache", run_id=args.out.name)
     if args.command == "dev":
-        rows = grid(engine, meta, vectors, args.out, args.layers or meta["layers"], args.alphas, args.tokens)
-        blind_grid(args.out)
+        rows = grid(engine, meta, vectors, args.out, args.layers or meta["layers"],
+                    args.alphas, args.tokens, args.batch_size)
+        run.update(review_rows=blind_grid(args.out), batch_size=args.batch_size)
         run.update(grid_sha256=digest(args.out / "development.csv"),
                    key_sha256=digest(args.out / "key.json"), rows=rows)
     else:

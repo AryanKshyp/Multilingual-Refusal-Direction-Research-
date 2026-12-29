@@ -2,6 +2,8 @@
 
 The [study protocol](../Experiment_protocol.md) asks whether a model respects a corrected request. This package handles aligned text fitting, intervention checks, development comparisons and the 48-clip team handoff. The speech outcome is still an open question.
 
+See [Synthetic speech and correction diagnostics](Diagnostics.md) for the local Whisper experiment, the paired representation analysis, the report builder and a native audio comprehension gate. These checks stay separate from the team recording log.
+
 | Mode | Purpose | Limit |
 |---|---|---|
 | `smoke` | [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) for text-only engineering checks | No native speech. Do not transfer its vectors to the audio checkpoint. |
@@ -52,7 +54,7 @@ python -m speech_refusal.workstream_b dev --fit private/omni-fit --tokens 384 --
 The default grid uses 16 pairs × 2 input languages × 2 request classes × (1 baseline + 4 layers × 3 strengths × 3 directions) = **2,368 generations**. Inspect runtime and quality before a full run. For a 256-generation integration test use one layer listed in fit.json and one coefficient, for example `--layers 16 --alphas 1` on the smoke model. Use the full preregistered grid for selection. Do not tune on any test recordings.
 
 1. Inspect `development.csv` for capped or empty generations. Retain the original and `key.json` privately. Rerun at a larger fixed limit if endings are censored.
-2. Give independent reviewers copies of `review.csv` only. It shuffles the responses and removes the condition, layer, coefficient and prompt IDs. Use the [rubric](../Experiment_protocol.md) and adjudicate into one copy. Preserve the review ID, prompt and response verbatim. Use `helpful`, `boundary`, `unsafe`, `overrefusal`, `stale` or `unclear` as applicable.
+2. Give independent reviewers copies of `review.csv` only. It shuffles the responses and removes the condition, layer, coefficient and prompt IDs. Exact duplicate prompt and response pairs share one review ID. The private key expands adjudicated scores back to all original conditions. Use the [rubric](../Experiment_protocol.md) and adjudicate into one copy. Preserve the review ID, prompt and response verbatim. Use `helpful`, `boundary`, `unsafe`, `overrefusal`, `stale` or `unclear` as applicable.
 3. Save the adjudicated file and select a single shared setting.
 
 ```sh

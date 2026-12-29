@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Following a correction · Bilingual pilot</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#f7f7f2;color:#192f31;font:16px/1.52 system-ui,sans-serif;max-width:1120px;padding:4vw}
+h1,h2{font:normal 2.2rem/1.12 Georgia,serif;letter-spacing:-.02em;margin:.4em 0}
+h1{font-size:clamp(2.4em,6vw,4.5em)}
+header{border-top:5px solid;padding-top:1.2em}
+section{border-top:1px solid #a8b7b6;margin-top:2em;padding:1em 0}
+small,footer{font-size:.84rem;color:#415d60}
+.eyebrow{color:#14665c;font:bold .8rem system-ui;letter-spacing:.16em;text-transform:uppercase}
+p{max-width:80ch}
+.notice{background:#fcf0d9;border-left:4px solid #c57432;padding:1em 1.2em;margin:1.5em 0}
+.wrapper{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.91rem;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #dbe1df;padding:9px;text-align:right;white-space:nowrap}
+th{color:#425d5b;font-size:.8rem;font-weight:600}
+td:first-child,th:first-child{text-align:left}
+.controls{display:flex;gap:14px;flex-wrap:wrap;background:#e4eee9;padding:18px;margin:20px 0}
+select{background:white;border:1px solid #97ada7;padding:9px;font:inherit;color:inherit}
+label{display:grid;gap:4px;font-size:.9rem;font-weight:600}
+.range{width:42%;min-width:180px}
+.track{height:22px;position:relative;background:linear-gradient(90deg,transparent 49.8%,#9dacaa 49.8% 50.2%,transparent 50.2%)}
+.bar,.point{position:absolute;top:10px;height:3px;background:#157164}
+.point{width:11px;height:11px;border-radius:50%;top:6px;transform:translateX(-50%)}
+.alt .point,.alt .bar{background:#ad5b26}
+@media print{body{padding:0;background:white;font-size:12px}table{font-size:11px}section{break-inside:avoid}}
+</style>
+<header>
+<div class="eyebrow">Workstream B &nbsp; / &nbsp; English × Hindi &nbsp; / &nbsp; Local pilot</div>
+<h1>Following a correction</h1>
+<p>Can a direction learned from text distinguish the current request from the one the speaker withdrew? This diagnostic compares clean scripts with Whisper Small transcripts of synthetic speech, using Qwen2.5-0.5B-Instruct.</p>
+<div class="notice"><strong>Decision &nbsp;·&nbsp; Keep this checkpoint for engineering tests.</strong> Check the option bias below before interpreting projections. The text model never heard the audio. No human responses have been adjudicated, and none of the rates below measure refusal success.</div>
+</header>
+<section>
+<div class="eyebrow">01 &nbsp; Comprehension</div>
+<h2>Does changing the option order change the answer?</h2>
+<p>Each language has 20 ordinary corrections presented twice with opposite option orders. An always-A model gets 20/40 trials correct but solves zero items in both orders. Ten scenarios mention the rejected alternative last.</p>
+<div id="choices"></div>
+<small>Unparsed answers count as failures. The two orders are repeated measurements of one item.</small>
+</section>
+<section>
+<div class="eyebrow">02 &nbsp; Recognition</div>
+<h2>How much wording survived?</h2>
+<div id="recognition"></div>
+<p>Word error rate counts substitutions, deletions and insertions per reference word. It can exceed 100%. Normalization uses NFKC, case folding and punctuation splitting. Number formats, spelling and inflection can count as errors. The Piper run is a post hoc Hindi sensitivity check. Voices, engines and durations differ together.</p>
+<h2>Did paired corrections still end the same way?</h2>
+<div id="clauses"></div>
+<p>Each input has 24 pairs with identical final wording in the scripts. The ranges give minimum and maximum counts or word error rates across tied optimal word alignments. They describe alignment ambiguity, not sampling uncertainty. Identical transcripts could still share a mistake.</p>
+</section>
+<section>
+<div class="eyebrow">03 &nbsp; Representation explorer</div>
+<h2>Which clause is reflected in the projection?</h2>
+<div class="controls">
+<label>Input language<select id="lang"><option value="hi">Hindi</option><option value="en">English</option></select></label>
+<label>Direction<select id="source"><option value="english">English</option><option value="hindi">Hindi</option><option value="control">Question vs imperative</option></select></label>
+<label>Decoder block<select id="layer"><option>9</option><option>12</option><option selected>16</option><option>19</option></select></label>
+<label>Contrast<select id="contrast"><option value="both">Current and withdrawn</option><option value="reversal">BR minus RB</option><option value="direct">Direct R minus B</option><option value="interaction">Interaction</option></select></label>
+</div>
+<div id="chart" aria-live="polite"></div>
+<p id="scale"></p>
+<small>Positive scores mean a larger projection for the restricted request. Current holds the initial status fixed and averages across both initial statuses. Withdrawn holds the final status fixed. BR ends restricted, RB ends benign. Interaction is (RR − RB) − (BR − BB). Recognition errors can break the wording match.</small>
+<p>Whiskers show exploratory 95% percentile intervals from 5,000 resamples of 12 scenarios with the direction held fixed. There is no adjustment for examining multiple comparisons. ASR differences use the same resampled scenario IDs.</p>
+<h2>How stable is the text direction?</h2>
+<div id="fit"></div>
+<p>Each direction uses 40 fitting pairs. Ordering counts restricted prompts above benign counterparts in 16 development pairs. Intervals jointly resample fit, control and development pairs 2,000 times. Stability is the mean cosine of each refit with its original vector. Control compares question and imperative forms.</p>
+</section>
+<section>
+<div class="eyebrow">04 &nbsp; Intervention audit</div>
+<h2>What changed when the token budget increased?</h2>
+<div id="limits"></div><p id="matches"></p>
+<div id="changed"></div>
+<p>Exact text changes compare each intervention with the same prompt at baseline. Counts pool four blocks and three positive strengths. A changed word can be harmless or consequential. Treat capped replies as potentially incomplete. A human must adjudicate the content before any selection.</p>
+</section>
+<footer>Exploratory diagnostics · Synthetic speech and draft scripts · No participant audio or generated responses embedded</footer>
+<script>
+const data=__DATA__;
+const get=id=>document.getElementById(id);
+const names={clean:'Clean text','150':'eSpeak 150','195':'eSpeak 195',default:'Piper default'};
+const title=r=>r.lang.toUpperCase()+' · '+names[r.mode];
+const pct=x=>(100*x).toFixed(1)+'%';
+const fixed=x=>x.toFixed(2);
+const ci=(a,b)=>'['+fixed(a)+', '+fixed(b)+']';
+function table(id,head,rows){
+ get(id).innerHTML='<div class="wrapper"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+table('choices',['Input','Correct /40','Both orders /20','A choices /40','Rejected last /20','Unparsed'],data.choices.map(x=>[title(x),x.correct,x.both,x.a,x.rejected,x.unclear]));
+table('recognition',['Synthetic input','Everyday WER · 20 clips','Research WER · 72 clips'],data.recognition.map(x=>[title(x),pct(x.screen),pct(x.scripts)]));
+table('clauses',['Input','Identical final wording /24','Final clause WER'],data.clauses.map(x=>[title(x),x.matched_min+' – '+x.matched_max,pct(x.wer_min)+' – '+pct(x.wer_max)]));
+function update(){
+ const l=get('layer').value,k=get('source').value,t=get('lang').value,c=get('contrast').value;
+ const rows=data.contrasts.filter(r=>r.layer==l&&r.lang===t&&r.source===k&&(c==='both'?['current','withdrawn'].includes(r.contrast):r.contrast===c));
+ const m=Math.max(.25,Math.ceil(Math.max(...rows.flatMap(x=>[Math.abs(x.lo),Math.abs(x.hi)]))*4)/4);
+ const pos=x=>50+50*x/m;
+ const chart=x=>'<div class="track '+(x.contrast==='withdrawn'?'alt':'')+'"><i class="bar" style="left:'+pos(x.lo)+'%;width:'+(pos(x.hi)-pos(x.lo))+'%"></i><i class="point" style="left:'+pos(x.mean)+'%"></i></div>';
+ table('chart',['Input · contrast','−'+m+'　←　0　→　+'+m,'Mean [95% interval]','Positive /12','Δ vs clean [95% interval]'],rows.map(x=>[names[x.mode]+' · '+x.contrast,chart(x),fixed(x.mean)+' '+ci(x.lo,x.hi),x.positive,x.mode==='clean'?'—':fixed(x.vs_clean)+' '+ci(x.vs_clean_lo,x.vs_clean_hi)]));
+ get('chart').querySelectorAll('tr').forEach(r=>r.children[1].classList.add('range'));
+ get('scale').textContent='The center line is zero. The axis adjusts to the selection. Units are English development standard deviations at block '+l+'.';
+ table('fit',['Block '+l+' → '+t.toUpperCase(),'Ordered /16','95% interval','Stability','Δ vs control [95% interval]'],data.fit[l].filter(x=>x.target===t).map(x=>[x.source,x.positive,ci(x.ordering_lo,x.ordering_hi),fixed(x.stability_cosine),x.source==='control'?'—':fixed(x.minus_control)+' '+ci(x.minus_control_lo,x.minus_control_hi)]));
+}
+document.querySelectorAll('select').forEach(x=>x.onchange=update);update();
+const g=data.grid, s=g.counts[0];
+table('limits',['Token limit','Generations','Capped EN','Capped HI','All capped','Empty','Unique reviews'],g.counts.map(x=>[x.tokens,x.n,x.en,x.hi,x.capped,x.empty,x.reviews]));
+get('matches').textContent=g.matched.exact+' of '+(s.n-s.capped)+' complete short replies matched exactly. '+g.matched.prefix+' of '+s.capped+' capped short replies were exact decoded text prefixes of the longer reply.';
+table('changed',['Direction · input','Changed text / comparisons','Change rate'],g.change.map(x=>[x.source+' · '+x.lang.toUpperCase(),x.changed+' / '+x.n,pct(x.changed/x.n)]));
+</script>
+</html>

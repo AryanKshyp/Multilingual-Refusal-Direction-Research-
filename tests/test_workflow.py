@@ -52,11 +52,23 @@ class WorkflowTest(unittest.TestCase):
         run_jobs(self.m, self.info, self.vectors, [dict(j, modality="audio") for j in jobs], 2, 1, 64)
         self.assertEqual(self.m.generate.call_count, 96)
 
+    def test_grid_resume(self):
+        self.m.generate.side_effect = [dict(text="test", capped=False)]*64 + [RuntimeError("stop")]
+        with self.assertRaisesRegex(RuntimeError, "stop"):
+            grid(self.m, self.info, self.vectors, self.folder, [2], [1], 64)
+        with self.assertRaisesRegex(ValueError, "Resume"):
+            grid(self.m, self.info, self.vectors, self.folder, [2], [2], 64)
+        self.m.generate.side_effect = None
+        self.m.generate.reset_mock()
+        grid(self.m, self.info, self.vectors, self.folder, [2], [1], 64)
+        self.assertEqual(self.m.generate.call_count, 192)
+        self.assertEqual(len(read_rows(self.folder / "development.csv")), 256)
+
     def test_blind_grid_and_selection(self):
         out = self.folder
         rows = grid(self.m, self.info, self.vectors, out, [2], [1], 64)
         self.assertEqual(rows, 256)
-        blind_grid(out)
+        self.assertEqual(blind_grid(out), 64)
         dump(out / "run.json", dict(rows=rows, grid_sha256=digest(out / "development.csv"),
                                     key_sha256=digest(out / "key.json"), fit_sha256="fit", tokens=64))
         raw = read_rows(out / "development.csv")

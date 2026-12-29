@@ -92,7 +92,10 @@ class Engine:
     def features(self, batch, layers):
         positions = last_positions(batch["attention_mask"])
         with capture({i: self.blocks[i] for i in layers}, positions) as states:
-            self.model(**batch, use_cache=False)
+            # For text features we only need the decoder. Skip the vocabulary
+            # projection at every token. Omni still needs audio expansion.
+            forward = self.model.model if self.backend == "smoke" else self.model
+            forward(**batch, use_cache=False)
         return {i: value[0] for i, value in states.items()}
 
     @torch.inference_mode()
