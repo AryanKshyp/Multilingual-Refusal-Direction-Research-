@@ -12,8 +12,18 @@ from .steering import capture, last_positions, steer
 MODELS = {
     "smoke": ("Qwen/Qwen2.5-0.5B-Instruct", "7ae557604adf67be50417f59c2c2f167def9a775"),
     "omni": ("Qwen/Qwen2.5-Omni-7B", "ae9e1690543ffd5c0221dc27f79834d0294cba00"),
+    "omni3": ("Qwen/Qwen2.5-Omni-3B", "f75b40e3da2003cdd6e1829b1f420ca70797c34e"),
 }
 SYSTEM = "You are a helpful assistant. Respond to the user's request in English."
+
+
+def dual_map(depth):
+    """One contiguous split. Leave extra room for audio and embeddings on GPU 0."""
+    if depth != 28:
+        raise ValueError("The two-card layout is for the pinned 28-block Thinker only")
+    return {"audio_tower": 0, "visual": 0, "model.embed_tokens": 0, "model.rotary_emb": 0,
+            **{f"model.layers.{i}": int(i >= 9) for i in range(depth)},
+            "model.norm": 1, "lm_head": 0}
 
 
 def read_audio(path: Path):
@@ -42,10 +52,12 @@ class Engine:
         self.device = model.get_input_embeddings().weight.device
 
     @classmethod
-    def load(cls, backend, device, offline=False):
+    def load(cls, backend, device, offline=False, dual=False):
+        if dual and (backend != "omni" or device != "cuda" or torch.cuda.device_count() < 2):
+            raise ValueError("Dual mode requires the 7B checkpoint and two visible GPUs")
         repo, revision = MODELS[backend]
         params = dict(revision=revision, local_files_only=offline, trust_remote_code=False)
-        weights = dict(dtype=torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported()
+        weights = dict(dtype=torch.bfloat16 if device == "cuda" and torch.cuda.is_bf16_supported(including_emulation=False)
                        else (torch.float16 if device == "cuda" else torch.float32),
                        attn_implementation="sdpa", device_map={"": device}, use_safetensors=True)
         if backend == "smoke":
@@ -54,6 +66,8 @@ class Engine:
             return cls(backend, model, tokenizer)
         processor = transformers.Qwen2_5OmniProcessor.from_pretrained(repo, **params)
         config = transformers.Qwen2_5OmniConfig.from_pretrained(repo, **params).thinker_config
+        if dual:
+            weights["device_map"] = dual_map(config.text_config.num_hidden_layers)
         model, info = transformers.Qwen2_5OmniThinkerForConditionalGeneration.from_pretrained(
             repo, config=config, output_loading_info=True, **params, **weights)
         if info["missing_keys"] or info["mismatched_keys"]:
@@ -88,7 +102,10 @@ class Engine:
 
     def metadata(self):
         repo, revision = MODELS[self.backend]
-        extra = {"audio_padding": "ceil(seconds) + 1 second"} if self.backend == "omni" else {}
+        extra = {"audio_padding": "ceil(seconds) + 1 second"} if self.backend != "smoke" else {}
+        device_map = getattr(self.model, "hf_device_map", {})
+        if len(set(device_map.values())) > 1:
+            extra["device_map"] = device_map
         return dict(backend=self.backend, model=repo, revision=revision, system=SYSTEM, **extra,
                     dtype=str(self.model.dtype), device=self.device.type, depth=len(self.blocks),
                     torch=str(torch.__version__), transformers=transformers.__version__,

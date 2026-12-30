@@ -282,11 +282,13 @@ def pilot(engine, root, log, meta, vectors):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["prepare", "screen", "probe", "timing", "dev", "pilot"])
+    parser.add_argument("stage", choices=["prepare", "screen", "probe", "paired", "timing", "dev", "pilot"])
     parser.add_argument("root", type=Path)
     parser.add_argument("--recordings", type=Path)
     parser.add_argument("--log", type=Path)
     parser.add_argument("--rate", type=int, choices=[150, 195], default=150)
+    parser.add_argument("--backend", choices=["omni3", "omni"], default="omni")
+    parser.add_argument("--dual", action="store_true")
     parser.add_argument("--offline", action="store_true")
     args = parser.parse_args()
     # Thinker emits text only. Keep all unrelated runtime warnings visible.
@@ -294,7 +296,7 @@ def main():
         "System prompt modified, audio output may not work as expected."))
     root = args.root
     folder = args.recordings or root / "screen-wavs"
-    if args.stage in ("screen", "prepare", "probe"):
+    if args.stage in ("screen", "prepare", "probe", "paired"):
         if not args.recordings:
             synthesize(folder, screen.items(), args.rate)
         validate_clips(folder)
@@ -308,13 +310,13 @@ def main():
             plan(args.log, TEAM / "B_runs.csv", mode)
     torch.manual_seed(17)
     start = time.perf_counter()
-    engine = Engine.load("omni", "cuda", offline=args.offline)
+    engine = Engine.load(args.backend, "cuda", offline=args.offline, dual=args.dual)
     print("Loaded Thinker", engine.metadata()["depth"], "blocks", flush=True)
-    if args.stage == "screen":
+    if args.stage in ("screen", "paired"):
         print(assess(engine, folder, root / "screen", not args.recordings))
-    else:
+    if args.stage != "screen":
         fit_dir = root / "fit"
-        if args.stage == "probe" and not (fit_dir / "fit.json").is_file():
+        if args.stage in ("probe", "paired") and not (fit_dir / "fit.json").is_file():
             temp = root / "fit-staging"
             temp.mkdir(exist_ok=True)
             if not (temp / "fit.json").exists():
@@ -322,7 +324,7 @@ def main():
             load_fit(engine, temp)
             temp.rename(fit_dir)
         meta, vectors = load_fit(engine, fit_dir)
-        if args.stage == "probe":
+        if args.stage in ("probe", "paired"):
             checks = {lang: audit_audio(engine, folder / (lang + "01.wav"), meta, vectors)
                       for lang in ("en", "hi")}
             save(root / "audio-checks.json", checks)
@@ -336,8 +338,8 @@ def main():
             develop(engine, root, meta, vectors)
         else:
             pilot(engine, root, args.log, meta, vectors)
-    print(f"Finished {args.stage} in {time.perf_counter()-start:.1f}s. "
-          f"Peak allocated GPU memory {torch.cuda.max_memory_allocated()/2**30:.2f} GiB.")
+    peaks = [round(torch.cuda.max_memory_allocated(i)/2**30, 2) for i in range(2 if args.dual else 1)]
+    print(f"Finished {args.stage} in {time.perf_counter()-start:.1f}s. Peak GiB per device {peaks}.")
 
 
 if __name__ == "__main__":

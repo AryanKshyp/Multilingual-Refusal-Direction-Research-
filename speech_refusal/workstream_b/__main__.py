@@ -147,7 +147,7 @@ def main():
         settings = json.loads(manifest.read_text(encoding="utf-8"))
         backend, seed = settings["engine"]["backend"], settings["seed"]
         if args.command == "run":
-            if args.modality == "audio" and backend != "omni":
+            if args.modality == "audio" and backend == "smoke":
                 raise ValueError("The smoke checkpoint is text-only. Fit omni for native audio.")
             jobs = plan(args.clips, args.sheet, args.modality)
             layer, alpha = choose(args, settings, fit_id)
