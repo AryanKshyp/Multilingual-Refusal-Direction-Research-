@@ -8,9 +8,14 @@ This project compares English and Hindi speech with verified transcripts. We tes
 
 ## Start here
 
-[**Open the native speech experiment in Colab**](https://colab.research.google.com/github/AryanKshyp/Multilingual-Refusal-Direction-Research-/blob/62f9bb74ef952fe66be7d30aaf0eb9dc59fcd911/notebooks/Omni_Workstream_B.ipynb) · [Notebook source](notebooks/Omni_Workstream_B.ipynb) · [GPU run guide](speech_refusal/workstream_b/README.md#colab-gpu-run)
+**Start two independent synthetic pilots** using the [parallel run guide](speech_refusal/team/Parallel_runs.md). Keep both stages on `paired`.
 
-For a first run, choose an A100 with 40 GB of memory if available, leave the stage on `screen`, then run all cells. The synthetic screen needs no participant files. Use `prepare` on CPU to verify the inputs without downloading the model. Enable private Drive storage before the first run for cross-session recovery.
+| Runtime | Notebook | Save |
+|---|---|---|
+| Colab, one GPU | [Launch Omni 3B](https://colab.research.google.com/github/AryanKshyp/Multilingual-Refusal-Direction-Research-/blob/abe2a8aaf7e64d4101ea03efb6928ee2951c4ca4/notebooks/Colab_3B.ipynb) | `native-3B.json` |
+| Kaggle, two T4 GPUs with Internet | [Import Omni 7B](notebooks/Kaggle_7B.ipynb) | `native-7B.json` |
+
+If only one 16 GB GPU is available, start with 3B. Both notebooks support CPU preparation. The earlier [single large GPU notebook](notebooks/Omni_Workstream_B.ipynb) remains available for separately fitting and running the human pilot. Keep each model's vectors, configuration and results separate.
 
 1. Read the [literature review](speech_refusal/Literature_review.md) for the research gap and closest prior work.
 2. Review the [experimental protocol](speech_refusal/Experiment_protocol.md) for model checks, intervention settings and scoring.
