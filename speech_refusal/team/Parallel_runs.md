@@ -1,5 +1,7 @@
 # Two free GPU jobs and three workstreams
 
+> **Current scope** · See [round 3](Round3.md). No new speaker recordings are planned. The recording assignments and speaker-based power calculations below belong to the original proposal.
+
 The first milestone compares two trained checkpoints on identical synthetic prompts. Neither job waits for the other. The speaker pilot remains separate.
 
 ## Launch

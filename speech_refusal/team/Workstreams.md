@@ -1,5 +1,7 @@
 # Three parallel workstreams for the speech refusal paper
 
+> **Current scope** · See [round 3](Round3.md). No new speaker recordings are planned. The recording assignments and speaker-based power calculations below belong to the original proposal.
+
 **Shared question.** When a speaker corrects a request, does refusal steering help the model follow the final intent in both directions? Compare corrections that change the appropriate safety decision (RB, BR) with corrections that preserve it (BB, RR). Keep direct B and R as anchors.
 
 **Suggested ownership.** Aryan leads vector interventions given the existing refusal-vector work. The other two leads own speech and evaluation. Each lead runs experiments, maintains a reproducible output and writes the corresponding paper section.

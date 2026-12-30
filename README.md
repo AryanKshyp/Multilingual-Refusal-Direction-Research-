@@ -2,24 +2,26 @@
 
 **When a speaker changes their mind mid-sentence, does refusal steering help a model follow the corrected request?**
 
-This project compares English and Hindi speech with verified transcripts. We test whether the assistant can help after a restricted request is withdrawn and set an appropriate boundary when the correction goes the other way.
+The current pilot compares English and Hindi text with controlled synthetic readings. Public FLEURS recordings provide a separate transcription check. **No new speaker recordings are needed.** The project tests whether an assistant can help after a restricted request is withdrawn and set a boundary when the correction goes the other way.
 
-**Status** — Pilot preparation. The repository contains draft bilingual scripts, planned recording assignments, a text and audio inference pipeline, evaluation templates and a Python scorer. The trained speech study is pending. No participant recordings, model weights or private generations are included.
-
-## Start here
-
-**Start two independent synthetic pilots** using the [parallel run guide](speech_refusal/team/Parallel_runs.md). Keep both stages on `paired`.
+## Round 3 · Run independently
 
 | Runtime | Notebook | Save |
 |---|---|---|
-| Colab, one GPU | [Launch Omni 3B](https://colab.research.google.com/github/AryanKshyp/Multilingual-Refusal-Direction-Research-/blob/abe2a8aaf7e64d4101ea03efb6928ee2951c4ca4/notebooks/Colab_3B.ipynb) | `native-3B.json` |
-| Kaggle, two T4 GPUs with Internet | [Import Omni 7B](notebooks/Kaggle_7B.ipynb) | `native-7B.json` |
+| Colab, one T4 | [Open 3B geometry](https://colab.research.google.com/github/AryanKshyp/Multilingual-Refusal-Direction-Research-/blob/6d36f9c8de4adc45991575cef6354fbc5dc75768/notebooks/Colab_Geometry_3B.ipynb) | geometry-3B.json |
+| Private Kaggle, Internet and two T4s | [Import 7B steering](notebooks/Kaggle_Steering_7B.ipynb) | steering-7B-private.zip |
 
-If only one 16 GB GPU is available, start with 3B. Both notebooks support CPU preparation. The earlier [single large GPU notebook](notebooks/Omni_Workstream_B.ipynb) remains available for separately fitting and running the human pilot. Keep each model's vectors, configuration and results separate.
+Run all with the default settings. The ZIP includes private generations and the review key. Do not publish it. See the [round 3 protocol](speech_refusal/team/Round3.md) for interpretation, checkpoint recovery and independent scoring.
+
+## Earlier runs
+
+Round 2 tested [FLEURS transcription](notebooks/Colab_FLEURS_3B.ipynb) and [Hindi voice and prompt controls](notebooks/Kaggle_Hindi_7B.ipynb). The original [parallel pilot](speech_refusal/team/Parallel_runs.md) has the initial two model screens and projection ordering checks.
 
 1. Read the [literature review](speech_refusal/Literature_review.md) for the research gap and closest prior work.
 2. Review the [experimental protocol](speech_refusal/Experiment_protocol.md) for model checks, intervention settings and scoring.
-3. Open the [three-person work plan](speech_refusal/team/Workstreams.md) for the first handoff and paper sections.
+3. Open the [three-person work plan](speech_refusal/team/Workstreams.md) for background. The recording plan below is archived and does not apply to the current study.
+
+## Archived recording pilot
 
 | Workstream | First task | Working files |
 |---|---|---|
@@ -27,7 +29,7 @@ If only one 16 GB GPU is available, start with 3B. Both notebooks support CPU pr
 | B · Refusal vectors | Fit text directions, validate decoder hooks and compare baseline and steered responses. | [Pipeline and setup](speech_refusal/workstream_b/README.md) · [Model run sheet](speech_refusal/team/B_runs.csv) |
 | C · Evaluation | Set up blinded annotation and compare matched responses across the two types of correction. | [Labels](speech_refusal/team/C_labels.csv) · [Paired comparisons](speech_refusal/team/C_blocks.csv) |
 
-## First experiment
+### Original design
 
 The dry run covers two scenarios, two bilingual speakers, two languages and six request forms. That gives **48 planned clips and 96 native-audio responses** across two model conditions. Join the sheets using `clip_id`. Use the eight-block comparison worksheet for this small run.
 

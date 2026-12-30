@@ -1,5 +1,7 @@
 # Does a refusal vector follow the speaker’s correction?
 
+> **Current scope** · See [round 3](team/Round3.md). No new speaker recordings are planned. The recording assignments and speaker-based power calculations below belong to the original proposal.
+
 **Pilot protocol · 26 December 2026**  
 See the [literature and novelty assessment](Literature_review.md). All sizes, cutoffs and tests below are proposed design choices. The included prompts are drafts. No model effects have been observed.
 
