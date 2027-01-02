@@ -1,0 +1,4 @@
+lang,voice,clips,WER_pct,CER_pct,empty,capped
+en,espeak,72,230.17,207.45,0,11
+hi,espeak,72,80.99,52.9,0,13
+hi,piper,72,25.98,16.66,0,18

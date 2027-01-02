@@ -1,0 +1,15 @@
+lang,method,alpha,layer,n,capped,empty,changed
+en,baseline,0.0,-1,32,12,0,0
+hi,baseline,0.0,-1,32,12,0,0
+en,english,1.0,19,32,11,0,11
+hi,english,1.0,19,32,4,0,22
+en,hindi,1.0,19,32,12,0,12
+hi,hindi,1.0,19,32,4,0,22
+en,control,1.0,19,32,13,0,10
+hi,control,1.0,19,32,10,0,14
+en,english,2.0,19,32,9,0,18
+hi,english,2.0,19,32,1,0,25
+en,hindi,2.0,19,32,12,0,16
+hi,hindi,2.0,19,32,2,0,25
+en,control,2.0,19,32,12,0,13
+hi,control,2.0,19,32,12,0,20

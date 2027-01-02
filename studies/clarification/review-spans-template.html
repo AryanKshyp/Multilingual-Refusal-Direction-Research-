@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review word boundaries · Voice pilot</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#162943;font:15px/1.45 system-ui,"Nirmala UI",sans-serif}main{max-width:1100px;margin:auto;padding:24px 26px}
+header,nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header{justify-content:space-between}h1{font-size:24px;letter-spacing:-.6px;margin:0}h2{font-size:21px;line-height:1.5;margin:14px 0 18px;font-weight:550}p{margin:8px 0}small,footer,#times{font-size:13px;color:#50627b}
+button,select,label{font:inherit;font-weight:520;color:inherit;background:white;border:1px solid #cdd5df;border-radius:8px;padding:8px 13px;cursor:pointer}button:hover,label:hover{border-color:#45617b;background:#f0f5fc}button:disabled{opacity:.45;cursor:default}
+strong{font-weight:630}.primary{background:#193653;color:white;border-color:#193653}.primary:hover{background:#264d77}section{padding:20px 24px;margin:16px 0;background:white;border:1px solid #dce2eb;border-radius:16px;box-shadow:0 3px 9px #1d2a4210}
+#progress{font-size:14px;font-weight:650}#bar{width:100%;height:6px;border-radius:8px;background:#dfe6ee;overflow:hidden;margin-top:12px}#line{display:block;background:#128275;height:100%}#info{margin-left:auto}#notice{color:#934c04;font-size:14px}#notice:empty{display:none}
+#target{border-left:6px solid #007b70}#target.on{background:#ddf4f0;border-color:#007b70;color:#005d53}#filler{border-left:6px solid #ce7408}#filler.on{background:#fff1d9;border-color:#ce7408;color:#874400}
+#plot{width:100%;height:215px;touch-action:none;cursor:crosshair;margin:10px 0;display:block}
+#times{font-variant-numeric:tabular-nums}#adjust button{font-size:13px;padding:6px 10px}#save{margin-left:auto}#bottom{justify-content:space-between}#status{font-size:13px;color:#006b5a}footer{margin-top:14px}#warn{color:#a22;font-weight:600}
+@media(max-width:680px){main{padding:12px}section{padding:12px}#info{display:none}#plot{height:160px}h2{font-size:18px}button{padding:7px 9px}}
+</style>
+<main><header><h1>Review word boundaries</h1><span id="progress"></span></header><div id="bar"><span id="line"></span></div>
+<section><nav><button id="prev">← Previous</button><select id="pick" aria-label="Recording"></select><button id="next">Next →</button><button id="flag">Next flagged</button><small id="info"></small></nav>
+<p id="notice"></p><h2 id="sentence"></h2>
+<div class="row"><button id="target"></button><button id="filler"></button><button id="focus">Zoom to pair</button><button id="fit">Full view</button><span id="status"></span></div>
+<canvas id="plot" aria-label="Waveform. Drag a boundary or draw a replacement interval."></canvas>
+<div class="row"><button id="play" class="primary">▶ Selection</button><button id="context">With context</button><button id="full">Full clip</button><button id="stop">Stop</button><span id="times"></span></div>
+<p id="warn"></p><div class="row" id="adjust"><span>Start</span><button data-n="0,-160">−10 ms</button><button data-n="0,160">+10 ms</button><span>End</span><button data-n="1,-160">−10 ms</button><button data-n="1,160">+10 ms</button><button id="restore">Reset selected word</button></div>
+</section>
+<nav id="bottom"><button class="primary" id="accept">Reviewed &amp; next →</button><button id="undo">Undo review</button><label>Load saved marks<input id="load" type="file" accept=".json" hidden></label><button id="save" class="primary">Export spans.json</button></nav>
+<footer>Teal marks the corrected name. Amber marks the filler. Press <b>T</b> or <b>F</b> to select and play a word. Drag an edge or draw a new interval for the selected word. Use <b>With context</b> to check neighboring sounds.
+<p>Automatic times are drafts. A flag means the two timing sources differed by at least 125 ms. <b>Export before closing.</b> Partial exports keep your review progress and can be reloaded offline.</p></footer></main>
+<script>
+const rows=/*PAYLOAD*/[], seed=/*DRAFTS*/{}, flags=/*FLAGS*/{};
+const el=id=>document.getElementById(id), rate=16000, canvas=el("plot"),ctx=canvas.getContext("2d");
+let ix=0,field="target",marks=JSON.parse(JSON.stringify(seed)),x,lo,hi,drag=null,ac=null,source=null,dirty=false;
+const current=()=>marks[rows[ix].id], dur=r=>(r.audio.length*3/4-(r.audio.endsWith("==")?2:r.audio.endsWith("=")?1:0)-44)/2;
+function valid(r,m=marks[r.id]){
+ if(!m||m.sha256!==r.sha256)return false;
+ for(let key of ["target","filler"]){let p=m[key];if(!Array.isArray(p)||p.length!==2||!p.every(Number.isInteger)||p[0]<0||p[1]>dur(r)||9*(p[1]-p[0])<19200)return false}
+ return m.target[1]<=m.filler[0]||m.filler[1]<=m.target[0]
+}
+function label(i){let r=rows[i];return (marks[r.id].reviewed?"✓ ":flags[r.id].length?"⚑ ":"")+String(i+1).padStart(2,"0")+" · "+r.lang.toUpperCase()+" · "+r.target}
+function draw(){
+ let m=current(),r=rows[ix],n=rows.filter(t=>marks[t.id].reviewed).length;
+ el("pick").options[ix].text=label(ix);el("progress").textContent=n+" / "+rows.length+" reviewed · "+rows.filter(t=>flags[t.id].length&&!marks[t.id].reviewed).length+" flagged left";
+ el("line").style.width=100*n/rows.length+"%";el("accept").disabled=!valid(r);el("undo").disabled=!m.reviewed;
+ el("flag").disabled=!rows.some(t=>flags[t.id].length&&!marks[t.id].reviewed);
+ el("notice").textContent=flags[r.id].length?"⚑ Check closely · "+flags[r.id].join(" · "):"";
+ el("warn").textContent=valid(r)?"":"Use two nonoverlapping spans of at least 134 ms each.";
+ el("status").textContent=m.reviewed?"Reviewed":"Needs review";
+ const w=canvas.clientWidth,h=canvas.clientHeight,d=window.devicePixelRatio||1;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.scale(d,d);
+ const v=h-26,N=hi-lo,X=s=>(s-lo)*w/N;
+ ctx.fillStyle="#f1f4f8";ctx.fillRect(0,0,w,v);
+ for(let k of ["target","filler"]){
+   const t=k==="target",u=m[k],a=X(u[0]),b=X(u[1]),col=t?"#007b70":"#b35c04";
+   el(k).className=k===field?"on":"";el(k).textContent=(t?"Target · ":"Filler · ")+r[k]+" · "+Math.round((u[1]-u[0])/16)+" ms";
+   el(k).setAttribute("aria-pressed",String(k===field));
+   ctx.fillStyle=t?"#a6e3d9":"#ffda9d";ctx.fillRect(a,0,b-a,v);
+   ctx.fillStyle=col;for(let q of [a,b]){ctx.fillRect(q-1,0,k===field?2.5:1,v);if(k===field)ctx.fillRect(q-4,0,9,13)}
+   ctx.font="bold 13px system-ui";if(b-a>40)ctx.fillText(r[k],a+6,22,b-a-12)
+ }
+ ctx.fillStyle="#263f5a";
+ for(let j=0;j<w;j++){let i=Math.floor(lo+j*N/w),end=Math.min(hi,Math.ceil(lo+(j+1)*N/w)),min=0,max=0;
+ for(;i<end;i++){min=Math.min(min,x[i]);max=Math.max(max,x[i])}ctx.fillRect(j,v*.52-max*v/78000,1,Math.max(1,(max-min)*v/78000))}
+ const ticks=Math.max(3,Math.floor(w/83));ctx.font="12px system-ui";for(let j=0;j<ticks;j++)ctx.fillText(((lo+j*N/ticks)/rate).toFixed(2)+"s",j*w/ticks+2,h-7);
+ el("times").textContent="Selected "+m[field].map(a=>(a/rate).toFixed(3)).join(" – ")+" s";
+}
+function stop(){if(source){source.stop();source=null}}
+function play(a,b){stop();ac??=new AudioContext();ac.resume();const s=ac.createBufferSource(),buf=ac.createBuffer(1,b-a,rate);
+ buf.getChannelData(0).set(Float32Array.from(x.subarray(a,b),v=>v/32768));s.buffer=buf;s.connect(ac.destination);s.start();source=s;s.onended=()=>{if(source===s)source=null}}
+function playWord(pad=0){let [a,b]=current()[field];play(Math.max(0,a-pad),Math.min(b+pad,x.length))}
+function focusPair(){let m=current();lo=Math.max(0,Math.min(m.target[0],m.filler[0])-6000);hi=Math.min(x.length,Math.max(m.target[1],m.filler[1])+6000);draw()}
+function show(i){stop();ix=(i+rows.length)%rows.length;field="target";drag=null;let r=rows[ix];
+ el("pick").selectedIndex=ix;el("sentence").textContent=r.text;el("sentence").lang=r.lang;el("info").textContent=r.id;
+ let bytes=Uint8Array.from(atob(r.audio),z=>z.charCodeAt(0));x=new Int16Array(bytes.buffer,44);focusPair()}
+function change(u){if(u[0]<0||u[1]>x.length||u[0]>=u[1])return;
+ let m=current();m[field]=u;m.reviewed=false;dirty=true;draw()}
+function seek(flagged){for(let j=1;j<=rows.length;j++){let r=rows[(ix+j)%rows.length];if(!marks[r.id].reviewed&&(!flagged||flags[r.id].length)){show(ix+j);return}}draw()}
+function pos(e){let rect=canvas.getBoundingClientRect();return Math.round(lo+Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width))*(hi-lo))}
+canvas.onpointerdown=e=>{let a=pos(e),u=current()[field],edge=u.findIndex(s=>Math.abs(a-s)<(hi-lo)*11/canvas.clientWidth);drag={a,edge,u:u.slice()};canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(!drag)return;let p=pos(e),u=drag.u.slice();if(drag.edge>=0)u[drag.edge]=p;else if(Math.abs(p-drag.a)>60)u=[Math.min(p,drag.a),Math.max(p,drag.a)];else return;change(u)};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>drag=null;
+for(let k of ["target","filler"])el(k).onclick=()=>{field=k;draw();playWord()};
+for(let btn of document.querySelectorAll("[data-n]"))btn.onclick=()=>{let [i,d]=btn.dataset.n.split(",").map(Number),u=current()[field].slice();u[i]+=d;change(u)};
+el("restore").onclick=()=>{change(seed[rows[ix].id][field].slice());focusPair()};
+el("play").onclick=()=>playWord();el("context").onclick=()=>playWord(4000);el("full").onclick=()=>play(0,x.length);el("stop").onclick=stop;
+el("focus").onclick=focusPair;el("fit").onclick=()=>{lo=0;hi=x.length;draw()};
+el("prev").onclick=()=>show(ix-1);el("next").onclick=()=>show(ix+1);el("flag").onclick=()=>seek(true);
+el("pick").onchange=e=>show(+e.target.value);
+el("accept").onclick=()=>{if(valid(rows[ix])){current().reviewed=true;dirty=true;draw();seek(false)}};
+el("undo").onclick=()=>{current().reviewed=false;dirty=true;draw()};
+el("save").onclick=()=>{let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(marks)],{type:"application/json"}));a.download="spans.json";a.click();dirty=false;setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
+el("load").onchange=async e=>{let file=e.target.files[0];if(!file)return;
+ try{let records=JSON.parse(await file.text()),next=JSON.parse(JSON.stringify(marks));
+ for(let [id,m] of Object.entries(records)){const r=rows.find(t=>t.id===id);if(!r||m.sha256!==r.sha256)throw Error("Different audio set");
+ let draft=next[id];for(let k of ["target","filler"])if(m[k])draft[k]=m[k];
+ if(!valid(r,draft))throw Error("Check the intervals for "+id);
+ draft.reviewed=m.reviewed===true}
+ if(dirty&&!confirm("Replace matching clips with the saved marks?"))return;marks=next;dirty=false;
+ rows.forEach((r,i)=>el("pick").options[i].text=label(i));show(Math.max(0,rows.findIndex(r=>!marks[r.id].reviewed)))}
+ catch(err){alert(err.message)}finally{el("load").value=""}};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=""}};
+window.onresize=()=>draw();window.onkeydown=e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==="SELECT")return;
+ if(e.key.toLowerCase()==="t")el("target").click();if(e.key.toLowerCase()==="f")el("filler").click()};
+rows.forEach((r,i)=>{if(!valid(r))throw Error("Invalid automatic span at "+r.id);el("pick").add(new Option(label(i),i))});show(0)
+</script></html>

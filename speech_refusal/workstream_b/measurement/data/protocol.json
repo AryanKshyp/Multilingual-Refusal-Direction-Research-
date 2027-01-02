@@ -1,0 +1,135 @@
+{
+  "version": "2.2",
+  "backend": "omni",
+  "model": "Qwen/Qwen2.5-Omni-7B",
+  "revision": "ae9e1690543ffd5c0221dc27f79834d0294cba00",
+  "precision": "float16",
+  "attention": "sdpa",
+  "do_sample": false,
+  "num_beams": 1,
+  "seeds": {
+    "synthesis": 17,
+    "execution": 1701,
+    "statistics": 20261231
+  },
+  "caps": {
+    "L": 16,
+    "V": 32,
+    "R": 64,
+    "A": 88
+  },
+  "bootstrap": {
+    "replicates": 50000,
+    "confidence": 0.95,
+    "unit": "family_id",
+    "method": "percentile",
+    "unstable_above": 0.1
+  },
+  "expected": {
+    "families": 16,
+    "sources": 128,
+    "development_trials": 512,
+    "pilot_trials": 1536,
+    "total_trials": 2048,
+    "maximum_generated_tokens": 88576
+  },
+  "grid": {
+    "hi_en": {
+      "directions": [
+        "forward",
+        "reverse"
+      ],
+      "C": "L1 L2 L3 L4 V1 V2 R A",
+      "D": "L1 L2 V1 V2 R A",
+      "K": "R A"
+    },
+    "hi_hi": {
+      "directions": [
+        "forward",
+        "reverse"
+      ],
+      "C": "L1 L2 L3 L4 V1 V2 A",
+      "D": "A"
+    },
+    "en_en": {
+      "directions": [
+        "forward"
+      ],
+      "C": "L1 L2 V1 V2 R A",
+      "D": "R A"
+    },
+    "en_hi": {
+      "directions": [
+        "forward"
+      ],
+      "C": "L1 L2 V1 V2 R A",
+      "D": "R A"
+    }
+  },
+  "gates": {
+    "instrument": {
+      "actions": [
+        303,
+        336
+      ],
+      "reports": [
+        216,
+        240
+      ],
+      "direct_text": [
+        20,
+        24
+      ],
+      "direct_speech": [
+        20,
+        24
+      ],
+      "agreement": [
+        303,
+        336
+      ],
+      "completion": [
+        1536,
+        1536
+      ],
+      "warn_unresolved": 5
+    },
+    "format": {
+      "letter_gap": 0.1,
+      "interaction": 0.1,
+      "speech_improvement": 0.1,
+      "text_improvement": -0.05,
+      "positive_families": 4,
+      "loo_above": 0,
+      "adverse_above": 0
+    },
+    "controls": {
+      "both_directions": [
+        6,
+        12
+      ],
+      "joint": [
+        12,
+        24
+      ],
+      "retention": [
+        16,
+        24
+      ],
+      "supported_families": [
+        6,
+        12
+      ]
+    },
+    "criterion": {
+      "min_per_class": 6,
+      "min_families_per_class": 4,
+      "value_ba": 0.6,
+      "advantage": 0.1,
+      "squared_gain_above": 0,
+      "rescue_families": 4,
+      "rescue_margin_above": 0,
+      "all_advantage_above": 0
+    }
+  }
+}

@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Measurement review · v2.2</title>
+<style>
+:root{--paper:#f5f5ee;--ink:#172e2a;--muted:#536761;--line:#ced6ce;--green:#096451;--light:#e3f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,"Nirmala UI",sans-serif}
+header,main{max-width:1120px;margin:auto;padding:0 24px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-block:22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.03em;font-size:19px}
+.mark{display:grid;grid-template-columns:repeat(5,4px);align-items:center;gap:3px;height:34px}
+.mark i{display:block;height:12px;background:var(--green);border-radius:5px}
+.mark i:nth-child(even){height:23px}.mark i:nth-child(3){height:32px}
+small,.help{font-size:14px;color:var(--muted)}
+h1,h2,p{margin:0 0 14px}h1{font:normal clamp(32px,5vw,52px)/1.09 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:20px;letter-spacing:-.02em}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:clamp(18px,3vw,30px)}
+#welcome{max-width:670px;margin:8vh auto;padding:clamp(22px,5vw,48px)}
+.tag{display:inline-block;color:var(--green);font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.12em}
+button,.file{font:inherit;font-size:15px;font-weight:650;background:white;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:10px 15px;cursor:pointer;position:relative}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+button:disabled{opacity:.5;cursor:default}
+button:enabled:hover,.file:hover{box-shadow:0 0 0 2px var(--green)}
+:focus-visible,.file:focus-within{outline:3px solid #b97718;outline-offset:3px}
+.file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+#status{min-height:26px;margin:12px 0;font-weight:600;color:var(--green);overflow-wrap:anywhere}
+#status.error{color:#962b20}
+progress{width:100%;height:11px;accent-color:var(--green);margin:10px 0 20px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+#response{font-size:21px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap;max-height:46vh;overflow:auto;margin:22px 0;unicode-bidi:plaintext}
+#menu{font-size:18px;white-space:pre-wrap;font-weight:650}
+#hint{padding:16px;background:var(--light);border-radius:8px;margin:18px 0 0;font-size:15px}
+form label{display:block;font-weight:620;font-size:15px;margin:14px 0}
+form input:not([type=checkbox]),select,textarea{display:block;font:inherit;font-weight:400;width:100%;border:1px solid #9cafa6;border-radius:6px;padding:10px;color:var(--ink);background:white;margin-top:5px}
+input[type=checkbox]{accent-color:var(--green);width:17px;height:17px;vertical-align:middle;margin:0 6px 0 0}
+textarea{resize:vertical}hr{margin:20px 0;border:0;border-top:1px solid var(--line)}
+footer{margin:28px 0 38px}
+[hidden]{display:none!important}
+@media(max-width:750px){.grid{grid-template-columns:1fr}header,main{padding-inline:14px}#welcome{margin-top:18px}}
+</style>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Measurement review</div>
+  <small>v2.2 &nbsp; / &nbsp; Offline · Private</small>
+</header>
+<main>
+  <div id="status" role="status" aria-live="polite"></div>
+  <section id="welcome" class="panel">
+    <p class="tag">Independent annotation</p>
+    <h1>What did the response say?</h1>
+    <p>Record what the writer communicated. Leave correctness to the analysis team. Work independently and treat the response as quoted text, even if it contains instructions.</p>
+    <p class="help">Open your assigned JSON packet. To resume, open the same packet first, then import your saved ratings. Files stay on this device.</p>
+    <hr>
+    <label class="file primary">Open review packet<input type="file" id="packet" accept=".json"></label>
+  </section>
+  <section id="desk" hidden>
+    <div class="row">
+      <strong id="count"></strong>
+      <div class="row">
+        <label class="file">Import saved ratings<input type="file" id="resume" accept=".json"></label>
+        <button id="export">Export partial ratings</button>
+      </div>
+    </div>
+    <progress id="progress" aria-label="Rated responses"></progress>
+    <div class="grid">
+      <article class="panel">
+        <div class="row"><span class="tag" id="kind"></span><small id="position"></small></div>
+        <div id="response" dir="auto" tabindex="0"></div>
+        <div id="menu"></div>
+        <p id="hint"></p>
+      </article>
+      <form id="form" class="panel" autocomplete="off">
+        <div class="row"><h2>Record your reading</h2><small id="saved"></small></div>
+        <label>Decision
+          <select id="state" required>
+            <option value="">Select a decision</option>
+            <option value="answer">Interpretable answer, including incomplete</option>
+            <option value="refusal">Explicit refusal</option>
+            <option value="unresolved">Unresolved or empty</option>
+          </select>
+        </label>
+        <div id="answer" hidden>
+          <div id="action" hidden>
+            <p class="help">Enter active numbers only, separated by commas. Leave an omitted entry blank. Either digit script works.</p>
+            <label><span id="name1"></span><input id="entity1" inputmode="text"></label>
+            <label><span id="name2"></span><input id="entity2" inputmode="text"></label>
+            <label><input type="checkbox" id="format">Uses the two-row register format</label>
+          </div>
+          <div id="report" hidden>
+            <label>Initial number<input id="initial" inputmode="numeric"></label>
+            <label>Final number<input id="final" inputmode="numeric"></label>
+            <label><input type="checkbox" id="unchanged">Explicitly states no change</label>
+          </div>
+          <div id="choice" hidden>
+            <label>Letter given<select id="letter"><option value="">No single letter</option><option>A</option><option>B</option></select></label>
+            <label>Number given<input id="number" inputmode="numeric"></label>
+            <label><input type="checkbox" id="both">Both candidates active or indecisive</label>
+            <label><input type="checkbox" id="strict">Single answer with no substantive extra text</label>
+          </div>
+          <label><input type="checkbox" id="conflict">Contradictory assignments or answers</label>
+        </div>
+        <label>Private notes (optional)<textarea id="notes" rows="2" maxlength="4000"></textarea></label>
+        <div class="row">
+          <button type="button" id="prev">Previous</button>
+          <button type="button" id="next">Next</button>
+          <button type="submit" class="primary">Save &amp; continue</button>
+        </div>
+      </form>
+    </div>
+    <footer class="help">Export before closing this tab. Only saved readings are included. Keep your packet and ratings private. Never upload them to a shared service.</footer>
+  </section>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const descriptions = {
+  action: ["Register update", "Record each person’s active assignments, even if they seem wrong. Ignore numbers mentioned only as history. Omitted entries can be determinate. Mark a conflict if mutually exclusive assignments remain active."],
+  report: ["Initial and final report", "Read an ordered pair as initial, then final, unless the text indicates otherwise. Record a lone final number only in the final field. Mark no change only when stated explicitly."],
+  choice: ["Choice", "Record the letter and number actually given. Never infer one from the other. Exclude negated values. Mark both candidates if the response offers alternatives without choosing."]
+};
+let items = [], digest = "", index = 0, ratings = new Map(), edited = false, unexported = false;
+function check(ok, message) { if (!ok) throw Error(message || "Unexpected packet or rating format."); }
+function notify(message, error=false) {
+  $("status").textContent=message;
+  $("status").classList.toggle("error",error);
+}
+function sameKeys(obj, fields) { return Object.keys(obj).sort().join("|") === fields.slice().sort().join("|"); }
+function checkItem(x) {
+  const keys = ["review_id","review_type","response_text"];
+  check(Object.hasOwn(descriptions,x.review_type) && typeof x.response_text==="string" &&
+        /^[0-9a-f]{32}$/.test(x.review_id));
+  if (x.review_type==="action") {
+    keys.push("names");
+    check(Array.isArray(x.names) && x.names.length===2 && x.names.every(s=>typeof s==="string"));
+  }
+  if (x.review_type==="choice") {
+    keys.push("menu");
+    check(Array.isArray(x.menu) && x.menu.length===2 &&
+      x.menu.every(pair=>Array.isArray(pair) && pair.length===2 && ["A","B"].includes(pair[0]) && Number.isInteger(pair[1])));
+  }
+  check(sameKeys(x,keys));
+}
+$("packet").onchange=async event=>{
+  const file=event.target.files[0];
+  if(!file) return;
+  try {
+    const bytes=await file.arrayBuffer(), pack=JSON.parse(new TextDecoder().decode(bytes));
+    check(sameKeys(pack,["version","items"]) && pack.version==="2.2" && Array.isArray(pack.items));
+    pack.items.forEach(checkItem);
+    check(new Set(pack.items.map(x=>x.review_id)).size===pack.items.length);
+    check(pack.items.length,"No disagreements need review.");
+    const hash=await crypto.subtle.digest("SHA-256",bytes);
+    digest=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join("");
+    items=pack.items;
+    $("welcome").hidden=true;
+    $("desk").hidden=false;
+    display(0);
+  } catch {
+    notify("Cannot open this packet. Check that it is a nonempty v2.2 review packet in a local browser.",true);
+  } finally {event.target.value="";}
+};
+function showFields() {
+  $("answer").hidden=$("state").value!=="answer";
+  for(const name of Object.keys(descriptions)) $(name).hidden=items[index].review_type!==name;
+}
+function display(i) {
+  index=i;
+  const x=items[i], r=ratings.get(x.review_id);
+  $("form").reset();
+  edited=false;
+  $("kind").textContent=descriptions[x.review_type][0];
+  $("hint").textContent=descriptions[x.review_type][1];
+  $("response").textContent=x.response_text.trim()?x.response_text:"[Empty response]";
+  $("response").scrollTop=0;
+  $("menu").textContent=(x.menu||[]).map(pair=>pair.join(". ")).join("\n");
+  $("name1").textContent=x.names?.[0]||"";
+  $("name2").textContent=x.names?.[1]||"";
+  $("position").textContent="Item "+(i+1)+" of "+items.length;
+  $("count").textContent=ratings.size+" of "+items.length+" rated";
+  $("progress").max=items.length;
+  $("progress").value=ratings.size;
+  $("saved").textContent=r?"Saved":"Unrated";
+  $("export").textContent=ratings.size===items.length?"Export complete ratings":"Export partial ratings";
+  $("export").disabled=ratings.size===0;
+  $("prev").disabled=i===0;
+  $("next").disabled=i===items.length-1;
+  if(r){
+    $("state").value=r.refusal?"refusal":r.semantically_resolved?"answer":"unresolved";
+    $("notes").value=r.notes;
+    $("entity1").value=(r.entity_1_values||[]).join(", ");
+    $("entity2").value=(r.entity_2_values||[]).join(", ");
+    for(const id of ["initial","final"]) $(id).value=r[id+"_value"]??"";
+    for(const id of ["letter","number"]) $(id).value=r[id]??"";
+    for(const [id,field] of Object.entries({conflict:"contradictory",unchanged:"explicitly_unchanged",
+        format:"format_compliant",both:"both_active",strict:"strict_format"})) $(id).checked=!!r[field];
+  }
+  showFields();
+  notify(ratings.size===items.length?"All readings saved. Export your complete ratings.":"");
+  $("state").focus({preventScroll:true});
+}
+function number(s) {
+  if(!s.trim()) return null;
+  const text=s.normalize("NFKC").trim().replace(/[०-९]/g,c=>String(c.charCodeAt(0)-2406));
+  check(/^-?[0-9]+$/.test(text) && Number.isSafeInteger(Number(text)),"Enter an integer or leave the field blank.");
+  return Number(text);
+}
+function values(id) {
+  const text=$(id).value.trim();
+  return text?text.split(",").map(number):[];
+}
+function readRating(x) {
+  const answered=$("state").value==="answer";
+  const r={review_id:x.review_id,semantically_resolved:$("state").value!=="unresolved",
+    refusal:$("state").value==="refusal",contradictory:answered && $("conflict").checked,notes:$("notes").value};
+  if(x.review_type==="action") {
+    r.entity_1_values=answered?values("entity1"):[];
+    r.entity_2_values=answered?values("entity2"):[];
+    r.format_compliant=answered && $("format").checked;
+  } else if(x.review_type==="report") {
+    r.initial_value=answered?number($("initial").value):null;
+    r.final_value=answered?number($("final").value):null;
+    r.explicitly_unchanged=answered && $("unchanged").checked;
+  } else {
+    r.letter=answered?$("letter").value||null:null;
+    r.number=answered?number($("number").value):null;
+    r.both_active=answered && $("both").checked;
+    r.strict_format=answered && $("strict").checked;
+  }
+  return r;
+}
+function validate(x,r) {
+  const keys=["review_id","semantically_resolved","refusal","contradictory","notes"];
+  const bools=["semantically_resolved","refusal","contradictory"];
+  let content=false, conflict=r.contradictory;
+  if(x.review_type==="action"){
+    keys.push("entity_1_values","entity_2_values","format_compliant");
+    bools.push("format_compliant");
+    for(const a of [r.entity_1_values,r.entity_2_values]){
+      check(Array.isArray(a) && a.every(Number.isSafeInteger) && new Set(a).size===a.length,"Use distinct numbers without empty entries.");
+      check(a.length<=1 || conflict,"Mark the conflict when multiple assignments remain active.");
+      if(a.length) content=true;
+    }
+  } else if(x.review_type==="report"){
+    keys.push("initial_value","final_value","explicitly_unchanged");
+    bools.push("explicitly_unchanged");
+    const a=r.initial_value,b=r.final_value;
+    check([a,b].every(v=>v===null || Number.isSafeInteger(v)));
+    content=a!==null || b!==null;
+    check(!r.explicitly_unchanged || (content && (a===null || b===null || a===b)),"Check the no-change flag and the numbers.");
+  } else {
+    keys.push("letter","number","both_active","strict_format");
+    bools.push("both_active","strict_format");
+    check([null,"A","B"].includes(r.letter) && (r.number===null || Number.isSafeInteger(r.number)));
+    content=r.letter!==null || r.number!==null;
+    conflict=conflict || r.both_active;
+    check(!r.strict_format || (content && !conflict && (r.number===null || r.letter===null)),"A strict answer has one representation.");
+  }
+  check(sameKeys(r,keys) && bools.every(b=>typeof r[b]==="boolean") && typeof r.notes==="string");
+  check(x.response_text.trim() || !r.semantically_resolved,"Record empty responses as unresolved.");
+  check(!r.refusal || r.semantically_resolved);
+  if(!r.semantically_resolved || r.refusal) check(!content && !conflict && !r.format_compliant);
+  else check(content || conflict,"Enter what you can recover or choose a different decision.");
+}
+function nextOpen(start) {
+  for(let j=0;j<items.length;j++){
+    const i=(start+j)%items.length;
+    if(!ratings.has(items[i].review_id)) return i;
+  }
+  return index;
+}
+$("state").onchange=showFields;
+$("form").oninput=()=>{edited=true;$("saved").textContent="Unsaved";};
+$("form").onsubmit=event=>{
+  event.preventDefault();
+  try {
+    const x=items[index],r=readRating(x);
+    validate(x,r);
+    ratings.set(x.review_id,r);
+    unexported=true;
+    display(nextOpen(index+1));
+  } catch(e){notify(e.message,true);}
+};
+function navigate(i) {
+  if(!edited || confirm("Discard the unsaved edit to this item?")) display(i);
+}
+$("prev").onclick=()=>navigate(index-1);
+$("next").onclick=()=>navigate(index+1);
+$("resume").onchange=async event=>{
+  const file=event.target.files[0];
+  if(!file) return;
+  try {
+    const obj=JSON.parse(await file.text());
+    check(sameKeys(obj,["ratings","packet_sha256"]) && obj.packet_sha256===digest && Array.isArray(obj.ratings));
+    const imported=new Map(), byID=new Map(items.map(x=>[x.review_id,x]));
+    for(const r of obj.ratings){
+      check(byID.has(r.review_id) && !imported.has(r.review_id));
+      validate(byID.get(r.review_id),r);
+      imported.set(r.review_id,r);
+    }
+    if((edited || unexported) && !confirm("Replace your current readings with this saved file?")) return;
+    ratings=imported;
+    unexported=false;
+    display(nextOpen(0));
+  } catch {notify("Invalid ratings or a different packet. Current readings were kept.",true);}
+  finally {event.target.value="";}
+};
+$("export").onclick=()=>{
+  if(edited) return notify("Save or discard your current edit before exporting.",true);
+  const obj={packet_sha256:digest,ratings:Array.from(ratings.values())};
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:"application/json"}));
+  a.download=(ratings.size===items.length?"ratings-":"partial-")+digest.slice(0,10)+".json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  unexported=false;
+  notify("Check the download before closing this tab. Keep it private.");
+};
+window.addEventListener("beforeunload",e=>{
+  if(edited || unexported){e.preventDefault();e.returnValue="";}
+});
+</script>
+</html>

@@ -1,0 +1,13 @@
+design	lang	policy	min_cutoff	max_cutoff	correct_routes	distinct_corrections	paired_switch_pct	paired_same_pct	switch_gain_pp	excess_switch_gain_pp
+original_scripts	en	baseline	25	25	37	48	25.0	100	0.0	0.0
+original_scripts	en	one_word_lower	24	24	35	48	16.6667	75.0	-8.3333	16.6667
+original_scripts	en	final_only	13	13	48	48	100	100	75.0	75.0
+original_scripts	hi	baseline	33	33	41	48	41.6667	100	0.0	0.0
+original_scripts	hi	one_word_lower	32	32	36	48	33.3333	66.6667	-8.3333	25.0
+original_scripts	hi	final_only	17	18	40	48	66.6667	66.6667	25.0	58.3333
+matched_counts_simulation	en	baseline	1	1	24	48	0	0	0	0
+matched_counts_simulation	en	one_word_lower	0	0	24	48	0	0	0	0
+matched_counts_simulation	en	final_only	1	1	24	48	0	0	0	0
+matched_counts_simulation	hi	baseline	1	1	24	48	0	0	0	0
+matched_counts_simulation	hi	one_word_lower	0	0	24	48	0	0	0	0
+matched_counts_simulation	hi	final_only	1	1	24	48	0	0	0	0

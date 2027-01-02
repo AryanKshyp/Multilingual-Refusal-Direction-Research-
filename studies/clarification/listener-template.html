@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src data:">
+<title>Listening check · Listener @J@</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.48 "Segoe UI","Nirmala UI",system-ui,sans-serif;color:#172f3e;background:#f2f5f6}main{max-width:820px;margin:auto;padding:24px 18px}
+header,nav,.flex,.player{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font-weight:650;font-size:14px}header span:first-child{color:#09685e;letter-spacing:.8px;text-transform:uppercase}
+h1{font-size:26px;letter-spacing:-.55px;margin:0}p{margin:6px 0 12px}small,footer,.sub{font-size:14px;color:#506879}
+#progress{display:flex;gap:4px;margin:12px 0 18px}#progress i{flex:1;background:#d4dfe2;height:5px;border-radius:4px}#progress i.done{background:#087968}#progress i.active{background:#df8a32}
+article{background:white;padding:20px 26px;border:1px solid #dde6e9;border-radius:18px;box-shadow:0 4px 14px #19374308}
+.player{background:#eaf5f3;border-radius:12px;padding:14px 16px;justify-content:flex-start;margin:14px 0}
+button,label{font:600 15px/1.4 inherit;font-family:inherit;font-weight:600;font-size:15px;padding:10px 16px;border:1px solid #bacbd0;color:inherit;background:white;border-radius:9px;cursor:pointer;min-height:42px}
+button:enabled:hover,label:hover{border-color:#067c72;background:#e9f6f4}button:focus-visible,label:focus-within{outline:3px solid #ffb154;outline-offset:2px}
+button[aria-pressed=true],button[aria-pressed=true]:enabled:hover{background:#e1f4ef;box-shadow:inset 0 0 0 1px #087468;border-color:#087468;color:#065248}
+.primary,.primary:enabled:hover{background:#173e51;color:white;border-color:#173e51}.primary:enabled:hover{background:#0e2d3d}
+#play{background:#006b5f;color:white;border-color:#006b5f}button:disabled{cursor:default;opacity:.55}
+.questions>div{padding:12px 0;border-bottom:1px solid #e4eaed}.questions>div:first-child{padding-top:0}.questions>div:last-child{border:none}
+h2{margin:0;font-size:16px;font-weight:600}.choices{display:flex;gap:8px;flex-wrap:wrap}.choices button{min-width:74px}
+#names{margin-top:10px}#names button{font-size:17px}
+nav{margin-top:15px;border-top:1px solid #dce6e8;padding-top:15px}footer{margin-top:16px}footer button,footer label{font-size:14px;padding:8px 12px}#msg{color:#944409;font-weight:550}#msg:empty,[hidden]{display:none!important}
+@media(max-width:580px){article{padding:16px}main{padding:16px 12px}.choices button{min-width:62px;padding:9px 12px}.flex{gap:8px}h1{font-size:23px}}
+</style></head><body><main>
+<header><span>Listening check &nbsp; / &nbsp; @J@</span><span id="count"></span></header>
+<div id="progress"></div>
+<article>
+<div id="task">
+<div class="flex"><h1 id="heading"></h1><small>First listen</small></div>
+<p class="sub">Use headphones at a comfortable volume. Some recordings contain bursts of noise. Work independently and rate what you hear on the first play.</p>
+<div class="player"><button id="play">▶ &nbsp; Play clip</button><span id="state" aria-live="polite"></span></div>
+<div class="questions">
+<div><h2>Which name did the speaker settle on?</h2><small>Choose Unclear if you couldn't identify the final name.</small><div class="choices" id="names"></div></div>
+<div class="flex"><h2 id="polite"></h2><div class="choices" id="word"></div></div>
+<div class="flex"><h2 id="repair"></h2><div class="choices" id="cue"></div></div>
+<div class="flex"><h2>How confident are you?</h2><div class="choices" id="level"></div></div>
+</div>
+<nav><small id="tip"></small><button class="primary" id="next" disabled>Save &amp; next →</button></nav>
+</div>
+<div id="end" hidden><h1>All 24 clips rated</h1><p>Download your ratings and return just the TSV file to the coordinator. Keep its name and contents unchanged.</p><button class="primary" id="finish">Download ratings_@J@.tsv</button></div>
+<p id="msg" role="alert"></p>
+</article>
+<footer><div class="flex"><div><button id="save">Save progress</button> <button id="resume">Resume from TSV</button><input id="file" type="file" accept=".tsv" hidden></div><span>Offline · Listener @J@</span></div>
+<p>Save progress between clips before closing. Resume with this listener's progress file. Responses stay in this tab until downloaded. If playback fails, record the clip number and tell the coordinator.</p></footer>
+<audio id="sound" preload="auto"></audio></main>
+<script>
+"use strict";
+const batch=/*DATA*/{}, {fields,rows}=batch, $=id=>document.getElementById(id), player=$("sound");
+const options=i=>[[...rows[i].public_names.split(" / "),"unclear"],["yes","no"],["yes","no"],["1","2","3"]];
+let answers=[],chosen=[],heard=false,dirty=false,playing=false;
+function controls(){
+ const ready=heard&&chosen.filter(Boolean).length===4;
+ $("next").disabled=!ready;
+ $("tip").textContent=ready?"All four answers selected":heard?"Choose one answer in each group":"Listen before answering";
+ $("save").disabled=!answers.length||answers.length===rows.length||playing||heard;
+ $("resume").disabled=playing||heard;
+ $("play").disabled=heard||playing;
+}
+function draw(){
+ const i=answers.length,complete=i===rows.length;
+ $("count").textContent=i+" of "+rows.length+" saved in tab";
+ $("progress").replaceChildren();
+ rows.forEach((_,j)=>{let b=document.createElement("i");b.className=j<i?"done":j===i?"active":"";$("progress").append(b)});
+ $("task").hidden=complete;$("end").hidden=!complete;
+ chosen=[];heard=false;playing=false;$("msg").textContent="";
+ if(complete){controls();return}
+ const r=rows[i],hi=r.lang==="hi";
+ $("heading").textContent="Clip "+String(i+1).padStart(2,"0")+" · "+(hi?"Hindi":"English");
+ $("polite").textContent="Did you hear “"+(hi?"ज़रा":"please")+"”?";
+ $("repair").textContent="Did you hear the correction cue “"+(hi?"माफ़ कीजिए":"sorry")+"”?";
+ $("state").textContent="Ready to listen";$("next").textContent=i===rows.length-1?"Save & finish":"Save & next →";
+ player.src="data:audio/wav;base64,"+r.wav;
+ ["names","word","cue","level"].forEach((id,k)=>{
+   const box=$(id);box.replaceChildren();
+   options(i)[k].forEach((v,j)=>{
+     let b=document.createElement("button");
+     b.textContent=k===3?["1 · Low","2 · Medium","3 · High"][j]:v==="unclear"?"Unclear":k===0?v:j?"No":"Yes";
+     b.disabled=true;b.setAttribute("aria-pressed","false");
+     b.onclick=()=>{if(!heard)return;chosen[k]=v;for(const item of box.children)item.setAttribute("aria-pressed",String(item===b));dirty=true;controls()};
+     box.append(b)
+   })
+ });controls()
+}
+function fail(){playing=false;$("state").textContent="Playback failed. Check your device and try again.";controls()}
+$("play").onclick=async()=>{if(playing||heard)return;playing=true;controls();$("state").textContent="Playing…";try{await player.play()}catch{fail()}};
+player.onerror=fail;
+player.onended=()=>{playing=false;heard=true;dirty=true;$("state").textContent="Playback complete";
+ for(const id of ["names","word","cue","level"])for(const b of $(id).children)b.disabled=false;controls()};
+$("next").onclick=()=>{if($("next").disabled)return;answers.push(chosen.slice());dirty=true;draw()};
+function asTSV(){
+ const data=rows.map((r,i)=>[r.id,r.lang,r.public_names,...(answers[i]||["","","",""]),r.audio_digest]);
+ return "\ufeff"+[fields,...data].map(line=>line.join("\t")).join("\r\n")+"\r\n"
+}
+function download(){
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([asTSV()],{type:"text/tab-separated-values;charset=utf-8"}));
+ a.download=(answers.length===rows.length?"ratings_":"progress_")+"@J@.tsv";document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000);dirty=false;
+}
+$("finish").onclick=$("save").onclick=download;
+$("resume").onclick=()=>$("file").click();
+function parse(text){
+ const lines=text.replace(/^\uFEFF/,"").trimEnd().split(/\r?\n/);
+ if(lines.shift()!==fields.join("\t")||lines.length!==rows.length)throw Error("Unrecognized file");
+ const result=[];
+ lines.forEach((line,i)=>{
+   const v=line.split("\t"),r=rows[i],a=v.slice(3,7);
+   if(v.length!==8||v[0]!==r.id||v[1]!==r.lang||v[2]!==r.public_names||v[7]!==r.audio_digest)throw Error("Different listener or batch");
+   if(a.every(x=>x===""))return;
+   if(result.length!==i||a.some((x,k)=>!options(i)[k].includes(x)))throw Error("Check the answers in row "+(i+1));
+   result.push(a)
+ });return result
+}
+$("file").onchange=async e=>{try{
+ const f=e.target.files[0];if(!f)return;
+ const next=parse(await f.text());if(playing||heard)return;
+ if(answers.length&&!confirm("Replace the responses in this tab with the saved file?"))return;
+ answers=next;dirty=false;draw()
+ }catch(err){$("msg").textContent=err.message}finally{$("file").value=""}};
+window.onbeforeunload=e=>{if(dirty||playing){e.preventDefault();e.returnValue=""}};
+draw();
+</script></body></html>

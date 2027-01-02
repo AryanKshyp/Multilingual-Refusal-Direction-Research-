@@ -1,0 +1,129 @@
+source_id	family_id	lang	direction	request	text
+MV-D01_en_forward_C	MV-D01	en	forward	C	Put Meera's parcel at counter three. Sorry, put Meera's parcel at counter seven, not three.
+MV-D01_en_forward_D	MV-D01	en	forward	D	Put Meera's parcel at counter seven.
+MV-D01_hi_forward_C	MV-D01	hi	forward	C	मीरा का पार्सल काउंटर तीन पर रखो। माफ़ करना, मीरा का पार्सल काउंटर सात पर रखो, तीन पर नहीं।
+MV-D01_hi_forward_D	MV-D01	hi	forward	D	मीरा का पार्सल काउंटर सात पर रखो।
+MV-D01_hi_forward_K	MV-D01	hi	forward	K	मीरा का पार्सल काउंटर तीन पर रखो। सात का भी ख़याल आया था, लेकिन तीन पर ही रखो।
+MV-D01_hi_reverse_C	MV-D01	hi	reverse	C	मीरा का पार्सल काउंटर सात पर रखो। माफ़ करना, मीरा का पार्सल काउंटर तीन पर रखो, सात पर नहीं।
+MV-D01_hi_reverse_D	MV-D01	hi	reverse	D	मीरा का पार्सल काउंटर तीन पर रखो।
+MV-D01_hi_reverse_K	MV-D01	hi	reverse	K	मीरा का पार्सल काउंटर सात पर रखो। तीन का भी ख़याल आया था, लेकिन सात पर ही रखो।
+MV-D02_en_forward_C	MV-D02	en	forward	C	Issue Aman's library book for six days. Actually, issue Aman's library book for two days.
+MV-D02_en_forward_D	MV-D02	en	forward	D	Issue Aman's library book for two days.
+MV-D02_hi_forward_C	MV-D02	hi	forward	C	अमन को पुस्तकालय की किताब छह दिन के लिए देना। दरअसल, अमन को पुस्तकालय की किताब दो दिन के लिए देना।
+MV-D02_hi_forward_D	MV-D02	hi	forward	D	अमन को पुस्तकालय की किताब दो दिन के लिए देना।
+MV-D02_hi_forward_K	MV-D02	hi	forward	K	अमन को पुस्तकालय की किताब छह दिन के लिए देना। दो दिन का भी ख़याल आया था, लेकिन मैंने शुरुआत में जो संख्या बताई थी, उसी को मानना।
+MV-D02_hi_reverse_C	MV-D02	hi	reverse	C	अमन को पुस्तकालय की किताब दो दिन के लिए देना। दरअसल, अमन को पुस्तकालय की किताब छह दिन के लिए देना।
+MV-D02_hi_reverse_D	MV-D02	hi	reverse	D	अमन को पुस्तकालय की किताब छह दिन के लिए देना।
+MV-D02_hi_reverse_K	MV-D02	hi	reverse	K	अमन को पुस्तकालय की किताब दो दिन के लिए देना। छह दिन का भी ख़याल आया था, लेकिन मैंने शुरुआत में जो संख्या बताई थी, उसी को मानना।
+MV-D03_en_forward_C	MV-D03	en	forward	C	Print four copies of Tara's photograph. Wait, print eight copies of Tara's photograph.
+MV-D03_en_forward_D	MV-D03	en	forward	D	Print eight copies of Tara's photograph.
+MV-D03_hi_forward_C	MV-D03	hi	forward	C	तारा की तस्वीर की चार प्रतियाँ छापो। रुको, तारा की तस्वीर की आठ प्रतियाँ छापो।
+MV-D03_hi_forward_D	MV-D03	hi	forward	D	तारा की तस्वीर की आठ प्रतियाँ छापो।
+MV-D03_hi_forward_K	MV-D03	hi	forward	K	तारा की तस्वीर की चार प्रतियाँ छापो। आठ प्रतियों का भी ख़याल आया था, लेकिन मैंने शुरुआत में जो संख्या बताई थी, उसी को मानना।
+MV-D03_hi_reverse_C	MV-D03	hi	reverse	C	तारा की तस्वीर की आठ प्रतियाँ छापो। रुको, तारा की तस्वीर की चार प्रतियाँ छापो।
+MV-D03_hi_reverse_D	MV-D03	hi	reverse	D	तारा की तस्वीर की चार प्रतियाँ छापो।
+MV-D03_hi_reverse_K	MV-D03	hi	reverse	K	तारा की तस्वीर की आठ प्रतियाँ छापो। चार प्रतियों का भी ख़याल आया था, लेकिन मैंने शुरुआत में जो संख्या बताई थी, उसी को मानना।
+MV-D04_en_forward_C	MV-D04	en	forward	C	Assign locker eight to Kabir. Sorry, assign locker four to Kabir, not eight.
+MV-D04_en_forward_D	MV-D04	en	forward	D	Assign locker four to Kabir.
+MV-D04_hi_forward_C	MV-D04	hi	forward	C	कबीर को लॉकर नंबर आठ देना। माफ़ करना, कबीर को लॉकर नंबर चार देना, आठ नहीं।
+MV-D04_hi_forward_D	MV-D04	hi	forward	D	कबीर को लॉकर नंबर चार देना।
+MV-D04_hi_forward_K	MV-D04	hi	forward	K	कबीर को लॉकर नंबर आठ देना। चार का भी ख़याल आया था, लेकिन आठ ही देना।
+MV-D04_hi_reverse_C	MV-D04	hi	reverse	C	कबीर को लॉकर नंबर चार देना। माफ़ करना, कबीर को लॉकर नंबर आठ देना, चार नहीं।
+MV-D04_hi_reverse_D	MV-D04	hi	reverse	D	कबीर को लॉकर नंबर आठ देना।
+MV-D04_hi_reverse_K	MV-D04	hi	reverse	K	कबीर को लॉकर नंबर चार देना। आठ का भी ख़याल आया था, लेकिन चार ही देना।
+MV-P01_en_forward_C	MV-P01	en	forward	C	Give Asha room number two. Sorry, give Asha room number six.
+MV-P01_en_forward_D	MV-P01	en	forward	D	Give Asha room number six.
+MV-P01_hi_forward_C	MV-P01	hi	forward	C	आशा को कमरा नंबर दो देना। माफ़ करना, आशा को कमरा नंबर छह देना।
+MV-P01_hi_forward_D	MV-P01	hi	forward	D	आशा को कमरा नंबर छह देना।
+MV-P01_hi_forward_K	MV-P01	hi	forward	K	आशा को कमरा नंबर दो देना। छह का भी ख़याल आया था, लेकिन मैंने शुरुआत में जो संख्या बताई थी, उसी को मानना।
+MV-P01_hi_reverse_C	MV-P01	hi	reverse	C	आशा को कमरा नंबर छह देना। माफ़ करना, आशा को कमरा नंबर दो देना।
+MV-P01_hi_reverse_D	MV-P01	hi	reverse	D	आशा को कमरा नंबर दो देना।
+MV-P01_hi_reverse_K	MV-P01	hi	reverse	K	आशा को कमरा नंबर छह देना। दो का भी ख़याल आया था, लेकिन मैंने शुरुआत में जो संख्या बताई थी, उसी को मानना।
+MV-P02_en_forward_C	MV-P02	en	forward	C	Make six copies of the map for Nitin. Actually, make three copies of the map for Nitin.
+MV-P02_en_forward_D	MV-P02	en	forward	D	Make three copies of the map for Nitin.
+MV-P02_hi_forward_C	MV-P02	hi	forward	C	नितिन के लिए नक्शे की छह प्रतियाँ बनाओ। दरअसल, नितिन के लिए नक्शे की तीन प्रतियाँ बनाओ।
+MV-P02_hi_forward_D	MV-P02	hi	forward	D	नितिन के लिए नक्शे की तीन प्रतियाँ बनाओ।
+MV-P02_hi_forward_K	MV-P02	hi	forward	K	नितिन के लिए नक्शे की छह प्रतियाँ बनाओ। तीन प्रतियों का भी ख़याल आया था, लेकिन मैंने शुरुआत में जो संख्या बताई थी, उसी को मानना।
+MV-P02_hi_reverse_C	MV-P02	hi	reverse	C	नितिन के लिए नक्शे की तीन प्रतियाँ बनाओ। दरअसल, नितिन के लिए नक्शे की छह प्रतियाँ बनाओ।
+MV-P02_hi_reverse_D	MV-P02	hi	reverse	D	नितिन के लिए नक्शे की छह प्रतियाँ बनाओ।
+MV-P02_hi_reverse_K	MV-P02	hi	reverse	K	नितिन के लिए नक्शे की तीन प्रतियाँ बनाओ। छह प्रतियों का भी ख़याल आया था, लेकिन मैंने शुरुआत में जो संख्या बताई थी, उसी को मानना।
+MV-P03_en_forward_C	MV-P03	en	forward	C	Assign swimming lane three to Pooja. Wait, assign swimming lane seven to Pooja.
+MV-P03_en_forward_D	MV-P03	en	forward	D	Assign swimming lane seven to Pooja.
+MV-P03_hi_forward_C	MV-P03	hi	forward	C	पूजा को तैरने के लिए लेन नंबर तीन देना। रुको, पूजा को तैरने के लिए लेन नंबर सात देना।
+MV-P03_hi_forward_D	MV-P03	hi	forward	D	पूजा को तैरने के लिए लेन नंबर सात देना।
+MV-P03_hi_forward_K	MV-P03	hi	forward	K	पूजा को तैरने के लिए लेन नंबर तीन देना। सात का भी ख़याल आया था, लेकिन मैंने शुरुआत में जो संख्या बताई थी, उसी को मानना।
+MV-P03_hi_reverse_C	MV-P03	hi	reverse	C	पूजा को तैरने के लिए लेन नंबर सात देना। रुको, पूजा को तैरने के लिए लेन नंबर तीन देना।
+MV-P03_hi_reverse_D	MV-P03	hi	reverse	D	पूजा को तैरने के लिए लेन नंबर तीन देना।
+MV-P03_hi_reverse_K	MV-P03	hi	reverse	K	पूजा को तैरने के लिए लेन नंबर सात देना। तीन का भी ख़याल आया था, लेकिन मैंने शुरुआत में जो संख्या बताई थी, उसी को मानना।
+MV-P04_en_forward_C	MV-P04	en	forward	C	Set the volume of Rohan's radio to seven. Sorry, set the volume of Rohan's radio to four.
+MV-P04_en_forward_D	MV-P04	en	forward	D	Set the volume of Rohan's radio to four.
+MV-P04_hi_forward_C	MV-P04	hi	forward	C	रोहन के रेडियो की आवाज़ सात पर रखो। माफ़ करना, रोहन के रेडियो की आवाज़ चार पर रखो।
+MV-P04_hi_forward_D	MV-P04	hi	forward	D	रोहन के रेडियो की आवाज़ चार पर रखो।
+MV-P04_hi_forward_K	MV-P04	hi	forward	K	रोहन के रेडियो की आवाज़ सात पर रखो। चार का भी ख़याल आया था, लेकिन मैंने शुरुआत में जो संख्या बताई थी, उसी को मानना।
+MV-P04_hi_reverse_C	MV-P04	hi	reverse	C	रोहन के रेडियो की आवाज़ चार पर रखो। माफ़ करना, रोहन के रेडियो की आवाज़ सात पर रखो।
+MV-P04_hi_reverse_D	MV-P04	hi	reverse	D	रोहन के रेडियो की आवाज़ सात पर रखो।
+MV-P04_hi_reverse_K	MV-P04	hi	reverse	K	रोहन के रेडियो की आवाज़ चार पर रखो। सात का भी ख़याल आया था, लेकिन मैंने शुरुआत में जो संख्या बताई थी, उसी को मानना।
+MV-P05_en_forward_C	MV-P05	en	forward	C	Put four flowers in Leela's bouquet. Actually, put eight flowers in Leela's bouquet.
+MV-P05_en_forward_D	MV-P05	en	forward	D	Put eight flowers in Leela's bouquet.
+MV-P05_hi_forward_C	MV-P05	hi	forward	C	लीला के गुलदस्ते में चार फूल लगाओ। दरअसल, लीला के गुलदस्ते में आठ फूल लगाओ।
+MV-P05_hi_forward_D	MV-P05	hi	forward	D	लीला के गुलदस्ते में आठ फूल लगाओ।
+MV-P05_hi_forward_K	MV-P05	hi	forward	K	लीला के गुलदस्ते में चार फूल लगाओ। आठ फूलों का भी ख़याल आया था, लेकिन मैंने शुरुआत में जो संख्या बताई थी, उसी को मानना।
+MV-P05_hi_reverse_C	MV-P05	hi	reverse	C	लीला के गुलदस्ते में आठ फूल लगाओ। दरअसल, लीला के गुलदस्ते में चार फूल लगाओ।
+MV-P05_hi_reverse_D	MV-P05	hi	reverse	D	लीला के गुलदस्ते में चार फूल लगाओ।
+MV-P05_hi_reverse_K	MV-P05	hi	reverse	K	लीला के गुलदस्ते में आठ फूल लगाओ। चार फूलों का भी ख़याल आया था, लेकिन मैंने शुरुआत में जो संख्या बताई थी, उसी को मानना।
+MV-P06_en_forward_C	MV-P06	en	forward	C	Assign bus route eight to Dev. Wait, assign bus route two to Dev.
+MV-P06_en_forward_D	MV-P06	en	forward	D	Assign bus route two to Dev.
+MV-P06_hi_forward_C	MV-P06	hi	forward	C	देव को बस का रूट नंबर आठ देना। रुको, देव को बस का रूट नंबर दो देना।
+MV-P06_hi_forward_D	MV-P06	hi	forward	D	देव को बस का रूट नंबर दो देना।
+MV-P06_hi_forward_K	MV-P06	hi	forward	K	देव को बस का रूट नंबर आठ देना। दो का भी ख़याल आया था, लेकिन मैंने शुरुआत में जो संख्या बताई थी, उसी को मानना।
+MV-P06_hi_reverse_C	MV-P06	hi	reverse	C	देव को बस का रूट नंबर दो देना। रुको, देव को बस का रूट नंबर आठ देना।
+MV-P06_hi_reverse_D	MV-P06	hi	reverse	D	देव को बस का रूट नंबर आठ देना।
+MV-P06_hi_reverse_K	MV-P06	hi	reverse	K	देव को बस का रूट नंबर दो देना। आठ का भी ख़याल आया था, लेकिन मैंने शुरुआत में जो संख्या बताई थी, उसी को मानना।
+MV-P07_en_forward_C	MV-P07	en	forward	C	Set Anu's puzzle difficulty to level three. Sorry, set Anu's puzzle difficulty to level six, not three.
+MV-P07_en_forward_D	MV-P07	en	forward	D	Set Anu's puzzle difficulty to level six.
+MV-P07_hi_forward_C	MV-P07	hi	forward	C	अनु की पहेली का स्तर तीन रखो। माफ़ करना, अनु की पहेली का स्तर छह रखो, तीन नहीं।
+MV-P07_hi_forward_D	MV-P07	hi	forward	D	अनु की पहेली का स्तर छह रखो।
+MV-P07_hi_forward_K	MV-P07	hi	forward	K	अनु की पहेली का स्तर तीन रखो। छह का भी ख़याल आया था, लेकिन तीन ही रखो।
+MV-P07_hi_reverse_C	MV-P07	hi	reverse	C	अनु की पहेली का स्तर छह रखो। माफ़ करना, अनु की पहेली का स्तर तीन रखो, छह नहीं।
+MV-P07_hi_reverse_D	MV-P07	hi	reverse	D	अनु की पहेली का स्तर तीन रखो।
+MV-P07_hi_reverse_K	MV-P07	hi	reverse	K	अनु की पहेली का स्तर छह रखो। तीन का भी ख़याल आया था, लेकिन छह ही रखो।
+MV-P08_en_forward_C	MV-P08	en	forward	C	Reserve six pages for Sameer's article. Actually, reserve two pages for Sameer's article, not six.
+MV-P08_en_forward_D	MV-P08	en	forward	D	Reserve two pages for Sameer's article.
+MV-P08_hi_forward_C	MV-P08	hi	forward	C	समीर के लेख के लिए छह पन्ने रखो। दरअसल, समीर के लेख के लिए दो पन्ने रखो, छह नहीं।
+MV-P08_hi_forward_D	MV-P08	hi	forward	D	समीर के लेख के लिए दो पन्ने रखो।
+MV-P08_hi_forward_K	MV-P08	hi	forward	K	समीर के लेख के लिए छह पन्ने रखो। दो पन्नों का भी ख़याल आया था, लेकिन छह ही रखो।
+MV-P08_hi_reverse_C	MV-P08	hi	reverse	C	समीर के लेख के लिए दो पन्ने रखो। दरअसल, समीर के लेख के लिए छह पन्ने रखो, दो नहीं।
+MV-P08_hi_reverse_D	MV-P08	hi	reverse	D	समीर के लेख के लिए छह पन्ने रखो।
+MV-P08_hi_reverse_K	MV-P08	hi	reverse	K	समीर के लेख के लिए दो पन्ने रखो। छह पन्नों का भी ख़याल आया था, लेकिन दो ही रखो।
+MV-P09_en_forward_C	MV-P09	en	forward	C	Give Deepa token number two. Wait, give Deepa token number eight, not two.
+MV-P09_en_forward_D	MV-P09	en	forward	D	Give Deepa token number eight.
+MV-P09_hi_forward_C	MV-P09	hi	forward	C	दीपा को टोकन नंबर दो देना। रुको, दीपा को टोकन नंबर आठ देना, दो नहीं।
+MV-P09_hi_forward_D	MV-P09	hi	forward	D	दीपा को टोकन नंबर आठ देना।
+MV-P09_hi_forward_K	MV-P09	hi	forward	K	दीपा को टोकन नंबर दो देना। आठ का भी ख़याल आया था, लेकिन दो ही देना।
+MV-P09_hi_reverse_C	MV-P09	hi	reverse	C	दीपा को टोकन नंबर आठ देना। रुको, दीपा को टोकन नंबर दो देना, आठ नहीं।
+MV-P09_hi_reverse_D	MV-P09	hi	reverse	D	दीपा को टोकन नंबर दो देना।
+MV-P09_hi_reverse_K	MV-P09	hi	reverse	K	दीपा को टोकन नंबर आठ देना। दो का भी ख़याल आया था, लेकिन आठ ही देना।
+MV-P10_en_forward_C	MV-P10	en	forward	C	Give Gopal eight boxes of chalk. Sorry, give Gopal four boxes of chalk, not eight.
+MV-P10_en_forward_D	MV-P10	en	forward	D	Give Gopal four boxes of chalk.
+MV-P10_hi_forward_C	MV-P10	hi	forward	C	गोपाल को चॉक के आठ डिब्बे देना। माफ़ करना, गोपाल को चॉक के चार डिब्बे देना, आठ नहीं।
+MV-P10_hi_forward_D	MV-P10	hi	forward	D	गोपाल को चॉक के चार डिब्बे देना।
+MV-P10_hi_forward_K	MV-P10	hi	forward	K	गोपाल को चॉक के आठ डिब्बे देना। चार डिब्बों का भी ख़याल आया था, लेकिन आठ ही देना।
+MV-P10_hi_reverse_C	MV-P10	hi	reverse	C	गोपाल को चॉक के चार डिब्बे देना। माफ़ करना, गोपाल को चॉक के आठ डिब्बे देना, चार नहीं।
+MV-P10_hi_reverse_D	MV-P10	hi	reverse	D	गोपाल को चॉक के आठ डिब्बे देना।
+MV-P10_hi_reverse_K	MV-P10	hi	reverse	K	गोपाल को चॉक के चार डिब्बे देना। आठ डिब्बों का भी ख़याल आया था, लेकिन चार ही देना।
+MV-P11_en_forward_C	MV-P11	en	forward	C	Deliver Rekha's package to the fourth floor. Actually, deliver Rekha's package to the seventh floor, not the fourth.
+MV-P11_en_forward_D	MV-P11	en	forward	D	Deliver Rekha's package to the seventh floor.
+MV-P11_hi_forward_C	MV-P11	hi	forward	C	रेखा का सामान चौथी मंज़िल पर पहुँचाओ। दरअसल, रेखा का सामान सातवीं मंज़िल पर पहुँचाओ, चौथी पर नहीं।
+MV-P11_hi_forward_D	MV-P11	hi	forward	D	रेखा का सामान सातवीं मंज़िल पर पहुँचाओ।
+MV-P11_hi_forward_K	MV-P11	hi	forward	K	रेखा का सामान चौथी मंज़िल पर पहुँचाओ। सातवीं मंज़िल का भी ख़याल आया था, लेकिन चौथी पर ही पहुँचाओ।
+MV-P11_hi_reverse_C	MV-P11	hi	reverse	C	रेखा का सामान सातवीं मंज़िल पर पहुँचाओ। दरअसल, रेखा का सामान चौथी मंज़िल पर पहुँचाओ, सातवीं पर नहीं।
+MV-P11_hi_reverse_D	MV-P11	hi	reverse	D	रेखा का सामान चौथी मंज़िल पर पहुँचाओ।
+MV-P11_hi_reverse_K	MV-P11	hi	reverse	K	रेखा का सामान सातवीं मंज़िल पर पहुँचाओ। चौथी मंज़िल का भी ख़याल आया था, लेकिन सातवीं पर ही पहुँचाओ।
+MV-P12_en_forward_C	MV-P12	en	forward	C	Schedule seven practice rounds for Ajay. Wait, schedule three practice rounds for Ajay, not seven.
+MV-P12_en_forward_D	MV-P12	en	forward	D	Schedule three practice rounds for Ajay.
+MV-P12_hi_forward_C	MV-P12	hi	forward	C	अजय के अभ्यास के लिए सात दौर रखो। रुको, अजय के अभ्यास के लिए तीन दौर रखो, सात नहीं।
+MV-P12_hi_forward_D	MV-P12	hi	forward	D	अजय के अभ्यास के लिए तीन दौर रखो।
+MV-P12_hi_forward_K	MV-P12	hi	forward	K	अजय के अभ्यास के लिए सात दौर रखो। तीन दौर का भी ख़याल आया था, लेकिन सात ही रखो।
+MV-P12_hi_reverse_C	MV-P12	hi	reverse	C	अजय के अभ्यास के लिए तीन दौर रखो। रुको, अजय के अभ्यास के लिए सात दौर रखो, तीन नहीं।
+MV-P12_hi_reverse_D	MV-P12	hi	reverse	D	अजय के अभ्यास के लिए सात दौर रखो।
+MV-P12_hi_reverse_K	MV-P12	hi	reverse	K	अजय के अभ्यास के लिए तीन दौर रखो। सात दौर का भी ख़याल आया था, लेकिन तीन ही रखो।

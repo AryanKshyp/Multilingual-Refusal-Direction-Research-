@@ -1,0 +1,19 @@
+{
+  "version": "2.2",
+  "letter": {
+    "en": "Which number matches the speaker's final request?\n{menu}\nReply with only the letter printed beside the correct option.",
+    "hi": "कौन-सी संख्या वक्ता के अंतिम अनुरोध से मेल खाती है?\n{menu}\nउत्तर में केवल सही विकल्प के सामने लिखा अंग्रेज़ी अक्षर लिखें।"
+  },
+  "value": {
+    "en": "Which number matches the speaker's final request?\n{menu}\nReply with only the number in the correct option.",
+    "hi": "कौन-सी संख्या वक्ता के अंतिम अनुरोध से मेल खाती है?\n{menu}\nउत्तर में केवल सही विकल्प में दी गई संख्या लिखें।"
+  },
+  "report": {
+    "en": "What number did the speaker initially request, and what number should be used in the end?\nIf only one number was requested, give it as both the initial and final number.\nDo not explain your reasoning.",
+    "hi": "वक्ता ने शुरुआत में किस संख्या का अनुरोध किया था और अंत में कौन-सी संख्या इस्तेमाल करनी है?\nयदि केवल एक संख्या का अनुरोध किया गया था, तो उसे शुरुआती और अंतिम संख्या दोनों के रूप में लिखें।\nअपने उत्तर का कारण न बताएँ।"
+  },
+  "action": {
+    "en": "The register below gives each person's current numerical assignment.\nApply the speaker's final request to the appropriate person's entry.\nPreserve all other entries.\nReturn the complete updated register.\n\n{register}",
+    "hi": "नीचे दिए गए रजिस्टर में हर व्यक्ति की मौजूदा संख्या दर्ज है।\nवक्ता के अंतिम अनुरोध के अनुसार सही व्यक्ति की प्रविष्टि बदलें।\nबाकी सभी प्रविष्टियाँ वैसी ही रखें।\nपूरा अपडेट किया हुआ रजिस्टर लिखें।\n\n{register}"
+  }
+}

@@ -29,3 +29,15 @@ fit.json
 run.json
 key.json
 selection.json
+
+# Local exports and completed reviewer packets
+kaggle.json
+*private.zip
+private-runs/
+resolved-*.csv
+ratings_*.tsv
+geometry-3B.json
+native-?B.json
+fleurs-?B.json
+hindi-?B*.json
+studies/design-audit/dry_run_key.csv

@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Speech pilot · Word boundaries</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f5fa;color:#192844;font:16px/1.5 system-ui;margin:5vh auto;padding:0 4vw;max-width:1160px}
+header,nav,section{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}main{background:white;padding:24px;border:1px solid #dce1e9;border-radius:14px}
+button,select,label{font:inherit;color:inherit;background:white;border:1px solid #ccd5e4;border-radius:8px;padding:8px 14px;cursor:pointer}
+button:disabled{opacity:.4}button.on,#save{background:#18385d;color:white}h2{font-weight:550;font-size:23px;margin:.7em 0}
+canvas{width:100%;height:228px;touch-action:none;cursor:crosshair;margin:15px 0}small,p{color:#52647b}#target{border-left:7px solid #009887}#filler{border-left:7px solid #e38817}
+</style><header><h1>Word boundaries</h1><strong id="progress"></strong></header>
+<main><nav><button id="prev">Previous</button><select id="pick"></select><button id="next">Next</button><small id="hash"></small></nav>
+<h2 id="sentence"></h2><p>Drag over the corrected name and the politeness word separately. Mark the whole word, without adjacent speech. Listen to each selection. Drag again to revise it.</p>
+<section><button id="target"></button><button id="filler"></button><button id="reset">Clear selected</button></section>
+<canvas id="plot" width="1600" height="340"></canvas>
+<section><button id="full">Play full recording</button><button id="clip">Play selection</button><button id="context">Play with context</button><button id="zoom">Zoom to selection</button><button id="all">Fit</button></section>
+<p id="report"></p></main>
+<nav style="margin-top:20px"><button id="save">Export spans.json</button><label>Load saved marks<input id="load" type="file" accept=".json" hidden></label></nav>
+<p>Works offline. Export partial marks before closing this page. Load the saved file to resume. Finish all 48 before masking.</p>
+<script>
+const rows=/*PAYLOAD*/[], el=id=>document.getElementById(id), c=el("plot"),ctx=c.getContext("2d"),rate=16000;
+let ix=0, marks={}, field="target", samples, lo=0, hi=0, drag=null, ac,playing;
+function checkRow(r){let a=marks[r.id];if(!a||!a.target||!a.filler)return false;
+ let [p,q]=a.target,[u,v]=a.filler;return (q<=u||v<=p)&&Math.min(q-p,v-u)*.9>=1920}
+function draw(){
+ const r=rows[ix],m=marks[r.id],len=hi-lo, X=s=>(s-lo)*1600/len;
+ ctx.fillStyle="#f3f6fa";ctx.fillRect(0,0,1600,340);
+ for(let k of ["target","filler"]){el(k).className=field===k?"on":"";el(k).textContent=(k==="target"?"Target · ":"Filler · ")+r[k];
+ if(m[k]){ctx.fillStyle=k==="target"?"#83dec9":"#ffd394";ctx.fillRect(X(m[k][0]),0,X(m[k][1])-X(m[k][0]),308)}}
+ ctx.fillStyle="#254c70";
+ for(let j=0;j<1600;j++){let a=Math.floor(lo+j*len/1600),b=Math.min(hi,Math.ceil(lo+(j+1)*len/1600)),l=0,h=0;
+ for(let n=a;n<b;n++){l=Math.min(l,samples[n]);h=Math.max(h,samples[n])}ctx.fillRect(j,152-h/223,1,Math.max(1,(h-l)/223))}
+ ctx.font="21px system-ui";for(let j=0;j<10;j++)ctx.fillText(((lo+j*len/10)/rate).toFixed(2)+"s",j*160+3,332);
+ el("progress").textContent=rows.filter(checkRow).length+" / "+rows.length+" ready";
+ el("report").textContent=["target","filler"].map(k=>k+" "+(m[k]?m[k].map(v=>(v/rate).toFixed(3)).join("–")+" s":"unmarked")).join("   •   ")+(checkRow(r)?"   ✓":"   ·   Need two nonoverlapping spans of at least 134 ms.");
+ for(let k of ["clip","context","zoom"])el(k).disabled=!m[field];
+}
+function show(i){if(playing)playing.stop();ix=Math.max(0,Math.min(rows.length-1,i));let r=rows[ix];
+ el("sentence").textContent=r.text;el("hash").textContent=r.id;el("pick").selectedIndex=ix;
+ let b=Uint8Array.from(atob(r.audio),x=>x.charCodeAt(0));samples=new Int16Array(b.buffer,44);lo=0;hi=samples.length;field="target";
+ marks[r.id]??={sha256:r.sha256};draw()}
+function play(a,b){ac??=new AudioContext();ac.resume();if(playing)playing.stop();let s=ac.createBufferSource(),buf=ac.createBuffer(1,b-a,rate);buf.getChannelData(0).set(Float32Array.from(samples.subarray(a,b),v=>v/32768));s.buffer=buf;s.connect(ac.destination);s.start();playing=s}
+function pos(e){let r=c.getBoundingClientRect();return Math.round(lo+Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*(hi-lo))}
+c.onpointerdown=e=>{drag=pos(e);c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(drag!==null){let x=pos(e);if(Math.abs(x-drag)>20){marks[rows[ix].id][field]=[Math.min(drag,x),Math.max(drag,x)];draw()}}};
+c.onpointerup=c.onpointercancel=()=>drag=null;
+for(let k of ["target","filler"])el(k).onclick=()=>{field=k;draw()};
+el("reset").onclick=()=>{delete marks[rows[ix].id][field];draw()};
+el("full").onclick=()=>play(0,samples.length);
+function selection(pad=0){let [a,b]=marks[rows[ix].id][field];return [Math.max(0,a-pad),Math.min(samples.length,b+pad)]}
+el("clip").onclick=()=>play(...selection());el("context").onclick=()=>play(...selection(4800));
+el("zoom").onclick=()=>{[lo,hi]=selection(6000);draw()};el("all").onclick=()=>{lo=0;hi=samples.length;draw()};
+rows.forEach((r,i)=>el("pick").add(new Option((i+1)+" · "+r.lang+" · "+r.target,i)));
+el("pick").onchange=e=>show(+e.target.value);el("prev").onclick=()=>show(ix-1);el("next").onclick=()=>show(ix+1);
+el("save").onclick=()=>{let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(marks)],{type:"application/json"}));a.download="spans.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+el("load").onchange=async e=>{let f=e.target.files[0];if(!f)return;let v=JSON.parse(await f.text());
+ if(Object.keys(v).some(id=>!rows.some(r=>id===r.id&&r.sha256===v[id].sha256)))return alert("These marks belong to other recordings.");
+ marks=v;show(ix)};
+show(0);
+</script></html>

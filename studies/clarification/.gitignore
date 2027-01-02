@@ -1,0 +1,25 @@
+# Private runtime material and temporary offline tests
+/work/
+/private/
+/assets/
+/.venv/
+/.fixtures-*/
+/design/*.jsonl
+/design/construction_key.tsv
+/design/listen_*.tsv
+/design/scenarios.md
+*.zip
+*.onnx*
+*.npz
+*.wav
+*.json
+*.jsonl
+*.tsv
+!design/review_template.tsv
+!design/listener_template.tsv
+!design/ratings_template.tsv
+*.html
+!mark.html
+!*-template.html
+*.ipynb
+!inference-template.ipynb

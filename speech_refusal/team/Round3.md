@@ -1,5 +1,7 @@
 # Round 3 · Speech geometry and steering development
 
+**Both jobs completed on Kaggle.** Read the [results and review queue](../../docs/round-3-results.md) first. The setup notes below describe reproduction and recovery.
+
 Both jobs are exploratory. English and Hindi scripts in the first round have already been inspected. A future confirmation study needs unseen scenarios and a fixed analysis plan. No new speaker recordings are planned.
 
 ## Colab 3B

@@ -1,0 +1,17 @@
+family_id	split	domain	target_en	target_hi	other_en	other_hi	x	y	u	z	mention_order
+MV-D01	dev	parcel_counter	Meera	मीरा	Ravi	रवि	3	7	1	5	W
+MV-D02	dev	library_days	Aman	अमन	Neha	नेहा	6	2	5	9	F
+MV-D03	dev	photograph_copies	Tara	तारा	Mohan	मोहन	4	8	5	1	F
+MV-D04	dev	locker	Kabir	कबीर	Riya	रिया	8	4	1	6	W
+MV-P01	pilot	hotel_room	Asha	आशा	Deepak	दीपक	2	6	5	9	F
+MV-P02	pilot	map_copies	Nitin	नितिन	Kavita	कविता	6	3	1	5	F
+MV-P03	pilot	swimming_lane	Pooja	पूजा	Arjun	अर्जुन	3	7	5	1	F
+MV-P04	pilot	radio_volume	Rohan	रोहन	Suman	सुमन	7	4	1	9	F
+MV-P05	pilot	bouquet_size	Leela	लीला	Vijay	विजय	4	8	9	5	F
+MV-P06	pilot	bus_route	Dev	देव	Naina	नैना	8	2	9	1	F
+MV-P07	pilot	puzzle_level	Anu	अनु	Karan	करण	3	6	9	5	W
+MV-P08	pilot	magazine_pages	Sameer	समीर	Maya	माया	6	2	1	9	W
+MV-P09	pilot	queue_token	Deepa	दीपा	Arun	अरुण	2	8	5	1	W
+MV-P10	pilot	chalk_boxes	Gopal	गोपाल	Seema	सीमा	8	4	1	5	W
+MV-P11	pilot	delivery_floor	Rekha	रेखा	Manish	मनीष	4	7	5	9	W
+MV-P12	pilot	practice_rounds	Ajay	अजय	Priya	प्रिया	7	3	9	1	W
