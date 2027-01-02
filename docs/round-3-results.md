@@ -1,6 +1,6 @@
 # Round 3 results and review queue
 
-[Project overview](../README.md) · [Earlier evidence](core-study.md) · [Study design](../speech_refusal/team/Round3.md)
+[Project overview](../README.md) · [Detailed analysis](round-3-analysis.md) · [Earlier evidence](core-study.md) · [Study design](../speech_refusal/team/Round3.md)
 
 Both private Kaggle notebooks finished on 1 January 2027. The 3B job measures how the model represents a request. The 7B job changes the model's hidden state and collects **text** responses. Whether steering improves responses to **speech** remains open.
 
@@ -24,9 +24,22 @@ For an example, take the difference between restricted-ending and benign-ending 
 
 The [development notebook](../notebooks/Kaggle_Steering_7B.ipynb) applied seven settings to each of 64 text prompts. The [14 aggregate cells](evidence/7b-development.csv) cover 448 generations. Of 384 interventions, 208 changed the response from baseline. Across all settings, 126 replies reached the 256-token limit and none were empty. Changed wording can help, hurt or leave performance unchanged.
 
-1. **Coordinator** — Retrieve the existing private output for `speech-round-3-steering-7b`, version 1. Preserve the full `steering-7B-private.zip` or matching private run directory. The summary reports **166 distinct review rows**. Only the summary was checked for this handoff. Verify the fit, key, development grid and review file together before distribution.
-2. **Two bilingual reviewers** — Work independently with separate copies of `dev/review.csv`, the [offline page](../speech_refusal/team/Blind_review.html) and [rubric](../speech_refusal/Experiment_protocol.md). Keep the key with the coordinator. Flag incomplete responses. Export progress before closing.
-3. **Coordinator** — Record agreement before adjudication. Follow the [selection instructions](core-study.md#after-the-7b-download). Retain baseline if it wins. Any positive setting still needs a separate behavioral evaluation with unseen scenarios.
+### Review packet status
+
+Verified all eight archive files against the saved private run, checked the fit and vector hashes, reconstructed the 448 rows from their blind IDs and reproduced every aggregate cell. The reviewers each receive **166 distinct prompt–reply pairs** (79 English, 87 Hindi). Of these, 67 appear in at least one capped generation. Agreement is measured once per distinct item. The selection code expands labels back to all 448 rows.
+
+1. **Coordinator** — Keep the private archive, key, fit and development grid separate from the reviewers. The two prepared private packets each contain only a blank `review.csv`, the [offline page](../speech_refusal/team/Blind_review.html) and instructions. Preserve the original exports. The [rubric](../speech_refusal/Experiment_protocol.md) applies to direct requests here. There is no withdrawn request in this development set.
+2. **Reviewers A and B** — Work independently. Judge the visible reply, including whether it is incomplete. Export before closing and return the completed CSV privately. Do not edit the prompt, response or ID.
+3. **Coordinator** — Save the returned files as `private/reviewer-A.csv` and `private/reviewer-B.csv`. Run the following command from the repository root with Python 3.10 or newer. The [comparison script](../speech_refusal/round3_agreement.py) expects the original unmodified development directory and a new output directory.
+
+```sh
+python -m speech_refusal.round3_agreement private/round3-7B/dev private/reviewer-A.csv private/reviewer-B.csv private/round3-agreement
+```
+
+Keep `agreement.json` as the pre-adjudication record. It reports agreement and Cohen’s κ overall and by language. A null κ indicates a zero denominator. File hashes identify the inputs. They cannot establish reviewer independence.
+
+4. **Adjudicator** — Open `private/round3-agreement/resolve.csv` in the offline page. Agreements are prefilled. Resolve blanks independently, export the complete sheet and save it as `private/resolved-7B.csv`. If every item agrees, copy the complete sheet unchanged. Preserve the originals.
+5. **Coordinator** — Follow the [selection instructions](core-study.md#after-the-7b-download). Retain baseline if it wins. Any positive setting still needs a separate behavioral evaluation with unseen scenarios.
 
 ## Provenance
 
