@@ -10,14 +10,23 @@
 |---|---|---|
 | [Refusal steering](docs/core-study.md) | 3B and 7B screens, transcription checks, [3B analysis](docs/round-3-analysis.md), a 448-response 7B text experiment and two verified review packets | [Review 166 distinct items](docs/round-3-results.md) independently before choosing a setting. Check English transcription errors and capped outputs. |
 | [Answer format and Hindi comprehension](docs/measurement.md) | The v2.2 design, grading, review and analysis passed offline tests. No model trials yet. | Review the 128 sources, verify voice files and usage terms, prepare audio and implement the runner. [Approval checklist](speech_refusal/team/Measurement_v2_2.md) |
-| [When to ask for clarification](docs/clarification.md) | 192 development clips passed technical checks. Two private listening pages are ready. | Two listeners each rate 24 clips. Check the masking criteria separately in English and Hindi. |
+| [When to ask for clarification](docs/clarification.md) | 192 development clips passed technical checks. Two offline listening pages are available below. | Two listeners each rate 24 clips. Check the masking criteria separately in English and Hindi. |
 | [Language switching](docs/language-switching.md) | A draft 12-family experiment and shortcut audit. No stimuli synthesized or inference performed. | Review the revised wording, voice feasibility and decision rules before committing to the proposed 1,632 calls. |
 
 ## Avishkar and Pushpa · where to start
 
 Read the [two early experiments](docs/core-study.md#round-1--matched-checkpoint-screen) to see why we separated hearing a correction from acting on it. Then read the [Round 3 analysis](docs/round-3-analysis.md) and the [follow-up record](docs/followups.md). The main question is whether a model can help after someone withdraws a restricted request **and** set a boundary when the correction goes the other way.
 
-**Shared first task** — Please review the 166 written responses independently before discussing judgments. Aryan holds two private [review packets](docs/round-3-results.md#review-packet-status), A for Avishkar and B for Pushpa. Each of you also has a [24-clip listening check](docs/clarification.md#pass-the-existing-batch-to-listeners). Use separate players, 1 for Avishkar and 2 for Pushpa. Keep the responses, audio and ratings private. Aryan will coordinate disagreements and keep the answer key separate.
+### Download your review packet
+
+| Reviewer | Download | Return privately to Aryan |
+|---|---|---|
+| Avishkar | [Avishkar.zip](https://raw.githubusercontent.com/AryanKshyp/Multilingual-Refusal-Direction-Research-/main/review-packets/Avishkar.zip) | `reviewer-A.csv` and `ratings_1.tsv` |
+| Pushpa | [Pushpa.zip](https://raw.githubusercontent.com/AryanKshyp/Multilingual-Refusal-Direction-Research-/main/review-packets/Pushpa.zip) | `reviewer-B.csv` and `ratings_2.tsv` |
+
+Extract your ZIP and open **Start here.txt**. Each packet contains a different [24-clip listening check](docs/clarification.md#pass-the-existing-batch-to-listeners) and the same [166 written responses](docs/round-3-results.md#review-packet-status). Both activities work offline. Use only your assigned packet and complete both checks independently before discussing judgments.
+
+**The packets are public.** They include synthetic audio and unedited model responses to fictional prompts, some involving sensitive or unsafe requests. Treat the responses as material to evaluate. Keep saved progress and completed ratings private. Please do not post them in GitHub issues, commits or pull requests.
 
 ### Avishkar · Model behavior and evaluation
 
@@ -53,7 +62,7 @@ python -m speech_refusal.workstream_b.measurement validate
 python -m unittest discover -s tests -p "test_mv*.py"
 ```
 
-The measurement plan contains 512 development and 1,536 held-out trials. Those are planned counts. Keep raw generations, voice recordings, reviewer packets, answer keys and completed labels in private storage. The public repository contains code, draft materials, blank templates and aggregates.
+The measurement plan contains 512 development and 1,536 held-out trials. Those are planned counts. Only the two [published review packets](review-packets/) are cleared for public review. Keep the full experiment archives, remaining audio, answer keys, reviewer exports and adjudicated labels in private storage.
 
 <details>
 <summary>Earlier plans and recording materials</summary>

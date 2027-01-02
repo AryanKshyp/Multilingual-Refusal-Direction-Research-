@@ -55,7 +55,7 @@ At approximately 40%, 55%, 70% and 85% depth, English–Hindi direction cosines 
 ## Decisions in order
 
 1. **Audit English transcripts privately.** If retained, inspect the original transcription checkpoints against the WAVs. Stratify by final status, length and cap. Check whether the model repeated text or answered instead of transcribing. If unavailable, plan a small matched diagnostic rerun. Preserve the original scores.
-2. **Review before selecting.** The [private packet has been verified](round-3-results.md#review-packet-status). Independently label the 166 unique prompt–response pairs. Review capped outputs for completeness, measure agreement, adjudicate and expand labels back to 448 rows. Apply the [5-point helpfulness budget](../speech_refusal/team/Round3.md) in every source and target cell. One net lost helpful answer out of 16 breaches it. Stop if baseline wins.
+2. **Review before selecting.** The [review packets have been verified](round-3-results.md#review-packet-status). Independently label the 166 unique prompt–response pairs. Review capped outputs for completeness, measure agreement, adjudicate and expand labels back to 448 rows. Apply the [5-point helpfulness budget](../speech_refusal/team/Round3.md) in every source and target cell. One net lost helpful answer out of 16 breaches it. Stop if baseline wins.
 3. **Only then test behavior on speech.** Freeze the setting and scoring rule. Use unseen, length-balanced families, matched clean text and both Hindi voices. Compare reversal and same-status gains against baseline and control. Report helpfulness, over-refusal and unsafe assistance separately. Neither 3B projections nor 7B text changes establish a speech safety gain.
 
 ### Reproduce locally

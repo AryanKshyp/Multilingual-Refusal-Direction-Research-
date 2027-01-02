@@ -41,3 +41,6 @@ native-?B.json
 fleurs-?B.json
 hindi-?B*.json
 studies/design-audit/dry_run_key.csv
+reviewer-*.csv
+review-*-labeled.csv
+/review-packets/*/

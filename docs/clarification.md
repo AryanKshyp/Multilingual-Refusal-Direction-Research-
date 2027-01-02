@@ -12,7 +12,7 @@ The boundary review flagged 22 clips. The team used 21 revised boundaries and a 
 
 ## Pass the existing batch to listeners
 
-1. The coordinator needs the original private `voice-dev` folder. Preserve the matching `design/` and `work/` together. The [input contract](../studies/clarification/design/README.md) lists the required files. The repository templates contain no assigned audio.
+1. The coordinator needs the original private `voice-dev` folder. Preserve the matching `design/` and `work/` together. The [input contract](../studies/clarification/design/README.md) lists the required files. The two [public ZIPs](../README.md#download-your-review-packet) include the assigned players, so listeners do not need the private workspace.
 2. Give each bilingual listener **only** their own `work/listen_1/listener-1.html` or `work/listen_2/listener-2.html`. Each standalone page has 24 clips, 12 per language. Listeners work independently in a quiet place at a comfortable volume. Expect bursts of noise. Play each item once. Record the final name or “Unclear”, whether the politeness word and correction cue were audible, and confidence from 1 to 3.
 3. Save the returned `ratings_1.tsv` and `ratings_2.tsv` under `work/`. Preserve the original blank sheets. From the private development folder, use the existing environment to run the local scorer.
 
